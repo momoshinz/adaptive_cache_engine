@@ -1,0 +1,3 @@
+"C:\Users\IT ZOOM\scoop\apps\cmake\current\bin\cmake.exe" -E rm -f CMakeFiles\adaptive_cache_engine.dir/objects.a
+C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\ar.exe qc CMakeFiles\adaptive_cache_engine.dir/objects.a @CMakeFiles\adaptive_cache_engine.dir\objects1.rsp
+C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE -Wl,--whole-archive CMakeFiles\adaptive_cache_engine.dir/objects.a -Wl,--no-whole-archive -o adaptive_cache_engine.exe -Wl,--out-implib,libadaptive_cache_engine.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\adaptive_cache_engine.dir\linkLibs.rsp
