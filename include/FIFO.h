@@ -1,35 +1,32 @@
 #pragma once
 
-#include <string>
-#include <cstddef>
-
+#include "CacheBase.h"
 #include "DoublyLinkedList.h"
 #include "HashTable.h"
 
-class FIFO
+class FIFO : public ICache
 {
-    private:
-        std::size_t capacity;
-
+private:
         DoublyLinkedList cacheList;
         HashTable hashTable;
 
-    public:
+public:
         explicit FIFO(std::size_t capacity);
 
-        bool put(const std::string& key,
-                const std::string& value);
+        std::optional<std::string> get(const std::string &key) override;
 
-        bool get(const std::string& key,
-                std::string& value);
+        std::optional<std::string> put(const std::string &key,
+                                       const std::string &value) override;
 
-        bool remove(const std::string& key);
+        bool remove(const std::string &key) override;
 
-        void clear();
+        bool contains(const std::string &key) const override;
 
-        std::size_t size() const;
+        Entries entries() const override;
 
-        bool isFull() const;
+        std::size_t size() const override;
 
-        bool isEmpty() const;
+        void clear() override;
+
+        Policy policy() const override;
 };

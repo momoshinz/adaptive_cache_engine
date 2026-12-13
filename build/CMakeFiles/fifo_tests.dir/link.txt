@@ -1,0 +1,3 @@
+"C:\Users\IT ZOOM\scoop\apps\cmake\current\bin\cmake.exe" -E rm -f CMakeFiles\fifo_tests.dir/objects.a
+C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\ar.exe qc CMakeFiles\fifo_tests.dir/objects.a @CMakeFiles\fifo_tests.dir\objects1.rsp
+C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE -Wl,--whole-archive CMakeFiles\fifo_tests.dir/objects.a -Wl,--no-whole-archive -o fifo_tests.exe -Wl,--out-implib,libfifo_tests.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\fifo_tests.dir\linkLibs.rsp

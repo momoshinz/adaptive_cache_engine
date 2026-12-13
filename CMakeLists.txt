@@ -1,20 +1,36 @@
 cmake_minimum_required(VERSION 3.10)
 
-# Project name
-project(SimpleCppProject)
+project(AdaptiveCacheEngine)
 
-# C++ standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Add the include directory for header files
 include_directories(include)
 
-# Define source files
-set(SOURCES
-    src/main.cpp
+# Source files shared by the application and tests
+set(CORE_SOURCES
+    src/CacheBase.cpp
     src/DoublyLinkedList.cpp
+    src/HashTable.cpp
+    src/FIFO.cpp
+    src/LRU.cpp
 )
 
-# Build the executable
-add_executable(adaptive_cache_engine ${SOURCES})
+# Main application
+add_executable(adaptive_cache_engine
+    src/main.cpp
+    ${CORE_SOURCES}
+)
+
+# Automated tests
+enable_testing()
+
+add_executable(fifo_tests
+    tests/FIFOTests.cpp
+    ${CORE_SOURCES}
+)
+
+add_test(
+    NAME FIFO_Tests
+    COMMAND fifo_tests
+)

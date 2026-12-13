@@ -64,6 +64,16 @@ CMAKE_BINARY_DIR = "E:\Data structure\adaptive_cache_engine\build"
 #=============================================================================
 # Targets provided globally by CMake.
 
+# Special rule for the target test
+test:
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running tests..."
+	"C:\Users\IT ZOOM\scoop\apps\cmake\current\bin\ctest.exe" $(ARGS)
+.PHONY : test
+
+# Special rule for the target test
+test/fast: test
+.PHONY : test/fast
+
 # Special rule for the target edit_cache
 edit_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
@@ -128,12 +138,53 @@ adaptive_cache_engine/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/build
 .PHONY : adaptive_cache_engine/fast
 
+#=============================================================================
+# Target rules for targets named fifo_tests
+
+# Build rule for target.
+fifo_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 fifo_tests
+.PHONY : fifo_tests
+
+# fast build rule for target.
+fifo_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/build
+.PHONY : fifo_tests/fast
+
+src/CacheBase.obj: src/CacheBase.cpp.obj
+.PHONY : src/CacheBase.obj
+
+# target to build an object file
+src/CacheBase.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/CacheBase.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/CacheBase.cpp.obj
+.PHONY : src/CacheBase.cpp.obj
+
+src/CacheBase.i: src/CacheBase.cpp.i
+.PHONY : src/CacheBase.i
+
+# target to preprocess a source file
+src/CacheBase.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/CacheBase.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/CacheBase.cpp.i
+.PHONY : src/CacheBase.cpp.i
+
+src/CacheBase.s: src/CacheBase.cpp.s
+.PHONY : src/CacheBase.s
+
+# target to generate assembly for a file
+src/CacheBase.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/CacheBase.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/CacheBase.cpp.s
+.PHONY : src/CacheBase.cpp.s
+
 src/DoublyLinkedList.obj: src/DoublyLinkedList.cpp.obj
 .PHONY : src/DoublyLinkedList.obj
 
 # target to build an object file
 src/DoublyLinkedList.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/DoublyLinkedList.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/DoublyLinkedList.cpp.obj
 .PHONY : src/DoublyLinkedList.cpp.obj
 
 src/DoublyLinkedList.i: src/DoublyLinkedList.cpp.i
@@ -142,6 +193,7 @@ src/DoublyLinkedList.i: src/DoublyLinkedList.cpp.i
 # target to preprocess a source file
 src/DoublyLinkedList.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/DoublyLinkedList.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/DoublyLinkedList.cpp.i
 .PHONY : src/DoublyLinkedList.cpp.i
 
 src/DoublyLinkedList.s: src/DoublyLinkedList.cpp.s
@@ -150,7 +202,89 @@ src/DoublyLinkedList.s: src/DoublyLinkedList.cpp.s
 # target to generate assembly for a file
 src/DoublyLinkedList.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/DoublyLinkedList.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/DoublyLinkedList.cpp.s
 .PHONY : src/DoublyLinkedList.cpp.s
+
+src/FIFO.obj: src/FIFO.cpp.obj
+.PHONY : src/FIFO.obj
+
+# target to build an object file
+src/FIFO.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/FIFO.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/FIFO.cpp.obj
+.PHONY : src/FIFO.cpp.obj
+
+src/FIFO.i: src/FIFO.cpp.i
+.PHONY : src/FIFO.i
+
+# target to preprocess a source file
+src/FIFO.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/FIFO.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/FIFO.cpp.i
+.PHONY : src/FIFO.cpp.i
+
+src/FIFO.s: src/FIFO.cpp.s
+.PHONY : src/FIFO.s
+
+# target to generate assembly for a file
+src/FIFO.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/FIFO.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/FIFO.cpp.s
+.PHONY : src/FIFO.cpp.s
+
+src/HashTable.obj: src/HashTable.cpp.obj
+.PHONY : src/HashTable.obj
+
+# target to build an object file
+src/HashTable.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/HashTable.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/HashTable.cpp.obj
+.PHONY : src/HashTable.cpp.obj
+
+src/HashTable.i: src/HashTable.cpp.i
+.PHONY : src/HashTable.i
+
+# target to preprocess a source file
+src/HashTable.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/HashTable.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/HashTable.cpp.i
+.PHONY : src/HashTable.cpp.i
+
+src/HashTable.s: src/HashTable.cpp.s
+.PHONY : src/HashTable.s
+
+# target to generate assembly for a file
+src/HashTable.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/HashTable.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/HashTable.cpp.s
+.PHONY : src/HashTable.cpp.s
+
+src/LRU.obj: src/LRU.cpp.obj
+.PHONY : src/LRU.obj
+
+# target to build an object file
+src/LRU.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/LRU.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/LRU.cpp.obj
+.PHONY : src/LRU.cpp.obj
+
+src/LRU.i: src/LRU.cpp.i
+.PHONY : src/LRU.i
+
+# target to preprocess a source file
+src/LRU.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/LRU.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/LRU.cpp.i
+.PHONY : src/LRU.cpp.i
+
+src/LRU.s: src/LRU.cpp.s
+.PHONY : src/LRU.s
+
+# target to generate assembly for a file
+src/LRU.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/LRU.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/LRU.cpp.s
+.PHONY : src/LRU.cpp.s
 
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
@@ -176,6 +310,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+tests/FIFOTests.obj: tests/FIFOTests.cpp.obj
+.PHONY : tests/FIFOTests.obj
+
+# target to build an object file
+tests/FIFOTests.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/tests/FIFOTests.cpp.obj
+.PHONY : tests/FIFOTests.cpp.obj
+
+tests/FIFOTests.i: tests/FIFOTests.cpp.i
+.PHONY : tests/FIFOTests.i
+
+# target to preprocess a source file
+tests/FIFOTests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/tests/FIFOTests.cpp.i
+.PHONY : tests/FIFOTests.cpp.i
+
+tests/FIFOTests.s: tests/FIFOTests.cpp.s
+.PHONY : tests/FIFOTests.s
+
+# target to generate assembly for a file
+tests/FIFOTests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/tests/FIFOTests.cpp.s
+.PHONY : tests/FIFOTests.cpp.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -184,13 +342,30 @@ help:
 	@echo ... depend
 	@echo ... edit_cache
 	@echo ... rebuild_cache
+	@echo ... test
 	@echo ... adaptive_cache_engine
+	@echo ... fifo_tests
+	@echo ... src/CacheBase.obj
+	@echo ... src/CacheBase.i
+	@echo ... src/CacheBase.s
 	@echo ... src/DoublyLinkedList.obj
 	@echo ... src/DoublyLinkedList.i
 	@echo ... src/DoublyLinkedList.s
+	@echo ... src/FIFO.obj
+	@echo ... src/FIFO.i
+	@echo ... src/FIFO.s
+	@echo ... src/HashTable.obj
+	@echo ... src/HashTable.i
+	@echo ... src/HashTable.s
+	@echo ... src/LRU.obj
+	@echo ... src/LRU.i
+	@echo ... src/LRU.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s
+	@echo ... tests/FIFOTests.obj
+	@echo ... tests/FIFOTests.i
+	@echo ... tests/FIFOTests.s
 .PHONY : help
 
 

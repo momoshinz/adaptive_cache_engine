@@ -12,7 +12,8 @@ double Stats::hitRate() const
         return 0.0;
     }
 
-    return 100.0 * static_cast<double>(hits) / static_cast<double>(gets());
+    return 100.0 * static_cast<double>(hits) /
+           static_cast<double>(gets());
 }
 
 Stats operator-(const Stats &a, const Stats &b)
@@ -32,8 +33,10 @@ const char *policyName(Policy p)
     {
     case Policy::FIFO:
         return "FIFO";
+
     case Policy::LRU:
         return "LRU";
+
     case Policy::ADAPTIVE:
         return "ADAPTIVE";
     }
@@ -41,11 +44,8 @@ const char *policyName(Policy p)
     return "?";
 }
 
-ICache::ICache(std::size_t cap) : maxSize(cap)
-{
-}
-
-ICache::~ICache()
+ICache::ICache(std::size_t cap)
+    : maxSize(cap)
 {
 }
 

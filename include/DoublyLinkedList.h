@@ -1,7 +1,10 @@
 #pragma once
 #include "Node.h"
+
 #include <cstddef>
 #include <string>
+#include <utility>
+#include <vector>
 
 class DoublyLinkedList
 {
@@ -10,7 +13,10 @@ private:
     Node *tail;
     std::size_t count;
 
-    void insertBetween(Node *node, Node *previous, Node *next);
+    void insertBetween(
+        Node *node,
+        Node *previous,
+        Node *next);
 
 public:
     DoublyLinkedList();
@@ -20,11 +26,13 @@ public:
     DoublyLinkedList(const DoublyLinkedList &) = delete;
     DoublyLinkedList &operator=(const DoublyLinkedList &) = delete;
 
-    Node *pushFront(const std::string &key,
-                    const std::string &value);
+    Node *pushFront(
+        const std::string &key,
+        const std::string &value);
 
-    Node *pushBack(const std::string &key,
-                   const std::string &value);
+    Node *pushBack(
+        const std::string &key,
+        const std::string &value);
 
     void remove(Node *node);
 
@@ -37,6 +45,9 @@ public:
     bool empty() const;
 
     std::size_t size() const;
+
+    std::vector<std::pair<std::string, std::string>>
+    entries() const;
 
     void clear();
 };

@@ -1,10 +1,10 @@
 #include "DoublyLinkedList.h"
 
 DoublyLinkedList::DoublyLinkedList()
-    : head(new Node("", "")), tail(new Node("", "")),
+    : head(new Node("", "")),
+      tail(new Node("", "")),
       count(0)
 {
-
     head->next = tail;
     tail->prev = head;
 }
@@ -17,8 +17,10 @@ DoublyLinkedList::~DoublyLinkedList()
     delete tail;
 }
 
-void DoublyLinkedList::insertBetween(Node *node, Node *previous,
-                                     Node *next)
+void DoublyLinkedList::insertBetween(
+    Node *node,
+    Node *previous,
+    Node *next)
 {
     node->prev = previous;
     node->next = next;
@@ -27,8 +29,9 @@ void DoublyLinkedList::insertBetween(Node *node, Node *previous,
     next->prev = node;
 }
 
-Node *DoublyLinkedList::pushFront(const std::string &key,
-                                  const std::string &value)
+Node *DoublyLinkedList::pushFront(
+    const std::string &key,
+    const std::string &value)
 {
     Node *node = new Node(key, value);
 
@@ -39,8 +42,9 @@ Node *DoublyLinkedList::pushFront(const std::string &key,
     return node;
 }
 
-Node *DoublyLinkedList::pushBack(const std::string &key,
-                                 const std::string &value)
+Node *DoublyLinkedList::pushBack(
+    const std::string &key,
+    const std::string &value)
 {
     Node *node = new Node(key, value);
 
@@ -112,6 +116,27 @@ bool DoublyLinkedList::empty() const
 std::size_t DoublyLinkedList::size() const
 {
     return count;
+}
+
+std::vector<std::pair<std::string, std::string>>
+DoublyLinkedList::entries() const
+{
+    std::vector<std::pair<std::string, std::string>> result;
+
+    result.reserve(count);
+
+    Node *current = head->next;
+
+    while (current != tail)
+    {
+        result.emplace_back(
+            current->getKey(),
+            current->getValue());
+
+        current = current->next;
+    }
+
+    return result;
 }
 
 void DoublyLinkedList::clear()

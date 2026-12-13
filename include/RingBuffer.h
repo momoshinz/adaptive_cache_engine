@@ -8,18 +8,27 @@ class RingBuffer
 {
 private:
     std::vector<T> data;
+
     std::size_t cap;
     std::size_t start;
     std::size_t count;
 
 public:
     explicit RingBuffer(std::size_t capacity)
-        : data(capacity), cap(capacity), start(0), count(0)
+        : data(capacity),
+          cap(capacity),
+          start(0),
+          count(0)
     {
     }
 
     void push(const T &value)
     {
+        if (cap == 0)
+        {
+            return;
+        }
+
         if (count < cap)
         {
             data[(start + count) % cap] = value;
@@ -48,10 +57,10 @@ public:
         count = 0;
     }
 
-
     std::vector<T> snapshot() const
     {
         std::vector<T> result;
+
         result.reserve(count);
 
         for (std::size_t i = 0; i < count; ++i)

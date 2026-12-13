@@ -1,0 +1,80 @@
+Start testing: Dec 13 19:38 Iran Standard Time
+----------------------------------------------------------
+1/1 Testing: FIFO_Tests
+1/1 Test: FIFO_Tests
+Command: "E:/Data structure/adaptive_cache_engine/build/fifo_tests.exe"
+Directory: E:/Data structure/adaptive_cache_engine/build
+"FIFO_Tests" start time: Dec 13 19:38 Iran Standard Time
+Output:
+----------------------------------------------------------
+================================
+       FIFO AUTOMATED TESTS
+================================
+
+--- Initial State Tests ---
+[PASS] New cache should be empty
+[PASS] Cache capacity should be 3
+[PASS] Policy should be FIFO
+[PASS] New cache should have no entries
+
+--- PUT and GET Tests ---
+[PASS] PUT should increase cache size
+[PASS] GET should return the correct value
+[PASS] Contains should find an existing key
+[PASS] Contains should reject a missing key
+[PASS] Successful GET should increase hits
+[PASS] GET should return nullopt for a missing key
+[PASS] Failed GET should increase misses
+
+--- Update Existing Key Tests ---
+[PASS] Updating an existing key should not evict
+[PASS] Updating should not change cache size
+[PASS] Updated value should be stored
+[PASS] Updating should not change FIFO order
+
+--- FIFO Eviction Tests ---
+[PASS] FIFO should evict the oldest inserted value
+[PASS] Oldest key should no longer exist
+[PASS] Other entries should remain in cache
+[PASS] Cache size should remain equal to capacity
+[PASS] Eviction counter should increase
+
+--- REMOVE Tests ---
+[PASS] REMOVE should succeed for an existing key
+[PASS] Removed key should not exist
+[PASS] REMOVE should decrease cache size
+[PASS] REMOVE should fail for a missing key
+
+--- CLEAR Tests ---
+[PASS] CLEAR should remove all entries
+[PASS] Entries should be empty after CLEAR
+[PASS] CLEAR should reset all statistics
+
+--- Zero Capacity Tests ---
+[PASS] Zero-capacity cache should not evict anything
+[PASS] Zero-capacity cache should remain empty
+[PASS] Zero-capacity cache should not store entries
+[PASS] Capacity should remain zero
+
+--- Statistics Tests ---
+[PASS] Statistics should report two hits
+[PASS] Statistics should report one miss
+[PASS] GET count should equal hits plus misses
+[PASS] Hit rate should be approximately 66.67 percent
+
+================================
+           TEST SUMMARY
+================================
+Passed: 35
+Failed: 0
+
+All FIFO tests passed!
+<end of output>
+Test time =   3.94 sec
+----------------------------------------------------------
+Test Passed.
+"FIFO_Tests" end time: Dec 13 19:38 Iran Standard Time
+"FIFO_Tests" time elapsed: 00:00:03
+----------------------------------------------------------
+
+End testing: Dec 13 19:38 Iran Standard Time

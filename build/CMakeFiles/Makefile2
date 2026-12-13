@@ -63,10 +63,12 @@ CMAKE_BINARY_DIR = "E:\Data structure\adaptive_cache_engine\build"
 
 # The main recursive "all" target.
 all: CMakeFiles/adaptive_cache_engine.dir/all
+all: CMakeFiles/fifo_tests.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/adaptive_cache_engine.dir/codegen
+codegen: CMakeFiles/fifo_tests.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -75,6 +77,7 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/adaptive_cache_engine.dir/clean
+clean: CMakeFiles/fifo_tests.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -84,12 +87,12 @@ clean: CMakeFiles/adaptive_cache_engine.dir/clean
 CMakeFiles/adaptive_cache_engine.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=1,2,3 "Built target adaptive_cache_engine"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=1,2,3,4,5,6,7 "Built target adaptive_cache_engine"
 .PHONY : CMakeFiles/adaptive_cache_engine.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/adaptive_cache_engine.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "E:\Data structure\adaptive_cache_engine\build\CMakeFiles" 3
+	$(CMAKE_COMMAND) -E cmake_progress_start "E:\Data structure\adaptive_cache_engine\build\CMakeFiles" 7
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/adaptive_cache_engine.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "E:\Data structure\adaptive_cache_engine\build\CMakeFiles" 0
 .PHONY : CMakeFiles/adaptive_cache_engine.dir/rule
@@ -101,13 +104,45 @@ adaptive_cache_engine: CMakeFiles/adaptive_cache_engine.dir/rule
 # codegen rule for target.
 CMakeFiles/adaptive_cache_engine.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=1,2,3 "Finished codegen for target adaptive_cache_engine"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=1,2,3,4,5,6,7 "Finished codegen for target adaptive_cache_engine"
 .PHONY : CMakeFiles/adaptive_cache_engine.dir/codegen
 
 # clean rule for target.
 CMakeFiles/adaptive_cache_engine.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/clean
 .PHONY : CMakeFiles/adaptive_cache_engine.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/fifo_tests.dir
+
+# All Build rule for target.
+CMakeFiles/fifo_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=8,9,10,11,12,13,14 "Built target fifo_tests"
+.PHONY : CMakeFiles/fifo_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/fifo_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start "E:\Data structure\adaptive_cache_engine\build\CMakeFiles" 7
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/fifo_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "E:\Data structure\adaptive_cache_engine\build\CMakeFiles" 0
+.PHONY : CMakeFiles/fifo_tests.dir/rule
+
+# Convenience name for target.
+fifo_tests: CMakeFiles/fifo_tests.dir/rule
+.PHONY : fifo_tests
+
+# codegen rule for target.
+CMakeFiles/fifo_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=8,9,10,11,12,13,14 "Finished codegen for target fifo_tests"
+.PHONY : CMakeFiles/fifo_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/fifo_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/clean
+.PHONY : CMakeFiles/fifo_tests.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.
