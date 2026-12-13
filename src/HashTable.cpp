@@ -1,4 +1,4 @@
-#include "HashTable.h"
+#include "include/HashTable.h"
 #include <functional>
 
 HashTable::HashTable(std::size_t size)
