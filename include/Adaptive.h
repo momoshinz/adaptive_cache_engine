@@ -3,55 +3,68 @@
 #include "CacheBase.h"
 #include "FIFO.h"
 #include "LRU.h"
+#include "RingBuffer.h"
 
+#include <cstddef>
 #include <memory>
-#include <utility>
+#include <string>
 
 class Adaptive : public ICache
 {
-    private:
-        static constexpr std::size_t WINDOW_SIZE = 100;
-        static constexpr std::size_t EVALUATE_INTERVAL = 25;
+public:
+    static constexpr std::size_t DEFAULT_WINDOW_SIZE = 100;
+    static constexpr std::size_t DEFAULT_EVALUATE_INTERVAL = 25;
 
-        std::unique_ptr<FIFO> fifoCache;
-        std::unique_ptr<LRU> lruCache;
+private:
+    std::unique_ptr<ICache> mainCache;
+    Policy activePolicy;
 
-        ICache *activeCache;
-        Policy activePolicy;
+    RingBuffer<std::string> window;
+    std::size_t evaluateInterval;
 
-        std::pair<bool, bool> recentResults[WINDOW_SIZE];
-        std::size_t resultCount;
-        std::size_t nextIndex;
-        std::size_t fifoWindowHits;
-        std::size_t lruWindowHits;
-        std::size_t totalGets;
-        std::size_t switches;
+    FIFO shadowFifo;
+    LRU shadowLru;
 
-        void evaluatePolicy();
+    std::size_t totalGets;
+    std::size_t switches;
 
-    public:
-        explicit Adaptive(std::size_t capacity);
+    void evaluatePolicy();
 
-        std::optional<std::string> get(
-            const std::string &key) override;
+    void switchPolicy(Policy newPolicy);
 
-        std::optional<std::string> put(
-            const std::string &key,
-            const std::string &value) override;
+public:
+    explicit Adaptive(std::size_t capacity,
+                      std::size_t windowSize = DEFAULT_WINDOW_SIZE,
+                      std::size_t interval = DEFAULT_EVALUATE_INTERVAL);
 
-        bool remove(const std::string &key) override;
+    std::optional<std::string> get(
+        const std::string &key) override;
 
-        bool contains(const std::string &key) const override;
+    std::optional<std::string> put(
+        const std::string &key,
+        const std::string &value) override;
 
-        Entries entries() const override;
+    bool remove(const std::string &key) override;
 
-        std::size_t size() const override;
+    bool contains(const std::string &key) const override;
 
-        void clear() override;
+    Entries entries() const override;
 
-        Policy policy() const override;
+    std::size_t size() const override;
 
-        Policy currentPolicy() const;
+    void clear() override;
 
-        std::size_t switchCount() const;
+    Policy policy() const override;
+
+    const Stats &stats() const override;
+
+    void setStats(const Stats &s) override;
+
+    Policy currentPolicy() const;
+
+    std::size_t switchCount() const;
+
+    std::size_t windowSize() const;
+
+    std::size_t evaluateEvery() const;
 };

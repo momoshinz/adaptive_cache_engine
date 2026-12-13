@@ -1,15 +1,54 @@
 #include "Adaptive.h"
 
-Adaptive::Adaptive(std::size_t capacity)
+#include <algorithm>
+#include <vector>
+
+namespace
+{
+std::unique_ptr<ICache> createCache(Policy policy, std::size_t capacity)
+{
+    if (policy == Policy::LRU)
+    {
+        return std::make_unique<LRU>(capacity);
+    }
+
+    return std::make_unique<FIFO>(capacity);
+}
+
+Entries victimFirst(const ICache &cache)
+{
+    Entries result = cache.entries();
+
+    if (cache.policy() == Policy::LRU)
+    {
+        std::reverse(result.begin(), result.end());
+    }
+
+    return result;
+}
+
+void replayOnShadow(ICache &shadow, const std::vector<std::string> &trace)
+{
+    for (const std::string &key : trace)
+    {
+        if (!shadow.get(key).has_value())
+        {
+            shadow.put(key, key);
+        }
+    }
+}
+} // namespace
+
+Adaptive::Adaptive(std::size_t capacity,
+                   std::size_t windowSize,
+                   std::size_t interval)
     : ICache(capacity),
-      fifoCache(std::make_unique<FIFO>(capacity)),
-      lruCache(std::make_unique<LRU>(capacity)),
-      activeCache(fifoCache.get()),
+      mainCache(createCache(Policy::FIFO, capacity)),
       activePolicy(Policy::FIFO),
-      resultCount(0),
-      nextIndex(0),
-      fifoWindowHits(0),
-      lruWindowHits(0),
+      window(std::max<std::size_t>(1, windowSize)),
+      evaluateInterval(std::max<std::size_t>(1, interval)),
+      shadowFifo(capacity),
+      shadowLru(capacity),
       totalGets(0),
       switches(0)
 {
@@ -18,72 +57,13 @@ Adaptive::Adaptive(std::size_t capacity)
 std::optional<std::string> Adaptive::get(
     const std::string &key)
 {
-    std::optional<std::string> fifoResult =
-        fifoCache->get(key);
+    std::optional<std::string> result = mainCache->get(key);
 
-    std::optional<std::string> lruResult =
-        lruCache->get(key);
-
-    std::optional<std::string> result;
-
-    if (activePolicy == Policy::FIFO)
-    {
-        result = fifoResult;
-    }
-    else
-    {
-        result = lruResult;
-    }
-
-    if (result.has_value())
-    {
-        ++statistics.hits;
-    }
-    else
-    {
-        ++statistics.misses;
-    }
-
-    bool fifoHit = fifoResult.has_value();
-    bool lruHit = lruResult.has_value();
-
-    if (resultCount == WINDOW_SIZE)
-    {
-        bool oldFifoHit = recentResults[nextIndex].first;
-        bool oldLruHit = recentResults[nextIndex].second;
-
-        if (oldFifoHit)
-        {
-            --fifoWindowHits;
-        }
-
-        if (oldLruHit)
-        {
-            --lruWindowHits;
-        }
-    }
-    else
-    {
-        ++resultCount;
-    }
-
-    recentResults[nextIndex] = {fifoHit, lruHit};
-
-    if (fifoHit)
-    {
-        ++fifoWindowHits;
-    }
-
-    if (lruHit)
-    {
-        ++lruWindowHits;
-    }
-
-    nextIndex = (nextIndex + 1) % WINDOW_SIZE;
+    window.push(key);
     ++totalGets;
 
-    if (totalGets >= WINDOW_SIZE &&
-        (totalGets - WINDOW_SIZE) % EVALUATE_INTERVAL == 0)
+    if (totalGets >= window.capacity() &&
+        (totalGets - window.capacity()) % evaluateInterval == 0)
     {
         evaluatePolicy();
     }
@@ -95,81 +75,56 @@ std::optional<std::string> Adaptive::put(
     const std::string &key,
     const std::string &value)
 {
-    std::optional<std::string> fifoResult =
-        fifoCache->put(key, value);
-
-    std::optional<std::string> lruResult =
-        lruCache->put(key, value);
-
-    std::optional<std::string> result;
-
-    if (activePolicy == Policy::FIFO)
-    {
-        result = fifoResult;
-    }
-    else
-    {
-        result = lruResult;
-    }
-
-    if (result.has_value())
-    {
-        ++statistics.evictions;
-    }
-
-    return result;
+    return mainCache->put(key, value);
 }
 
 bool Adaptive::remove(const std::string &key)
 {
-    bool fifoRemoved = fifoCache->remove(key);
-    bool lruRemoved = lruCache->remove(key);
-
-    if (activePolicy == Policy::FIFO)
-    {
-        return fifoRemoved;
-    }
-    return lruRemoved;
+    return mainCache->remove(key);
 }
 
 bool Adaptive::contains(const std::string &key) const
 {
-    return activeCache->contains(key);
+    return mainCache->contains(key);
 }
 
 Entries Adaptive::entries() const
 {
-    return activeCache->entries();
+    return mainCache->entries();
 }
 
 std::size_t Adaptive::size() const
 {
-    return activeCache->size();
+    return mainCache->size();
 }
 
 void Adaptive::clear()
 {
-    fifoCache->clear();
-    lruCache->clear();
+    activePolicy = Policy::FIFO;
+    mainCache = createCache(Policy::FIFO, maxSize);
 
-    resultCount = 0;
-    nextIndex = 0;
+    window.clear();
 
-    fifoWindowHits = 0;
-    lruWindowHits = 0;
+    shadowFifo.clear();
+    shadowLru.clear();
 
     totalGets = 0;
     switches = 0;
-
-    activePolicy = Policy::FIFO;
-    activeCache = fifoCache.get();
-
-    statistics = Stats{};
 }
 
 Policy Adaptive::policy() const
 {
     return Policy::ADAPTIVE;
+}
+
+const Stats &Adaptive::stats() const
+{
+    return mainCache->stats();
+}
+
+void Adaptive::setStats(const Stats &s)
+{
+    mainCache->setStats(s);
 }
 
 Policy Adaptive::currentPolicy() const
@@ -182,27 +137,58 @@ std::size_t Adaptive::switchCount() const
     return switches;
 }
 
+std::size_t Adaptive::windowSize() const
+{
+    return window.capacity();
+}
+
+std::size_t Adaptive::evaluateEvery() const
+{
+    return evaluateInterval;
+}
+
 void Adaptive::evaluatePolicy()
 {
-    if (fifoWindowHits > lruWindowHits)
-    {
-        if (activePolicy != Policy::FIFO)
-        {
-            activePolicy = Policy::FIFO;
-            activeCache = fifoCache.get();
+    const std::vector<std::string> trace = window.snapshot();
 
-            ++switches;
-        }
+    shadowFifo.clear();
+    shadowLru.clear();
+
+    replayOnShadow(shadowFifo, trace);
+    replayOnShadow(shadowLru, trace);
+
+    const std::size_t fifoHits = shadowFifo.stats().hits;
+    const std::size_t lruHits = shadowLru.stats().hits;
+
+    Policy best = activePolicy;
+
+    if (lruHits > fifoHits)
+    {
+        best = Policy::LRU;
+    }
+    else if (fifoHits > lruHits)
+    {
+        best = Policy::FIFO;
     }
 
-    else if (lruWindowHits > fifoWindowHits)
+    if (best != activePolicy)
     {
-        if (activePolicy != Policy::LRU)
-        {
-            activePolicy = Policy::LRU;
-            activeCache = lruCache.get();
-
-            ++switches;
-        }
+        switchPolicy(best);
     }
+}
+
+void Adaptive::switchPolicy(Policy newPolicy)
+{
+    std::unique_ptr<ICache> next = createCache(newPolicy, maxSize);
+
+    for (const auto &entry : victimFirst(*mainCache))
+    {
+        next->put(entry.first, entry.second);
+    }
+
+    next->setStats(mainCache->stats());
+
+    mainCache = std::move(next);
+    activePolicy = newPolicy;
+    ++switches;
 }
