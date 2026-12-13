@@ -161,6 +161,36 @@ CMakeFiles/fifo_tests.dir/src/LRU.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fifo_tests.dir/src/LRU.cpp.s"
 	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Data structure\adaptive_cache_engine\src\LRU.cpp" -o CMakeFiles\fifo_tests.dir\src\LRU.cpp.s
 
+CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.obj: CMakeFiles/fifo_tests.dir/flags.make
+CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.obj: CMakeFiles/fifo_tests.dir/includes_CXX.rsp
+CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.obj: E:/Data\ structure/adaptive_cache_engine/src/Adaptive.cpp
+CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.obj: CMakeFiles/fifo_tests.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.obj"
+	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.obj -MF CMakeFiles\fifo_tests.dir\src\Adaptive.cpp.obj.d -o CMakeFiles\fifo_tests.dir\src\Adaptive.cpp.obj -c "E:\Data structure\adaptive_cache_engine\src\Adaptive.cpp"
+
+CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.i"
+	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Data structure\adaptive_cache_engine\src\Adaptive.cpp" > CMakeFiles\fifo_tests.dir\src\Adaptive.cpp.i
+
+CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.s"
+	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Data structure\adaptive_cache_engine\src\Adaptive.cpp" -o CMakeFiles\fifo_tests.dir\src\Adaptive.cpp.s
+
+CMakeFiles/fifo_tests.dir/src/Workload.cpp.obj: CMakeFiles/fifo_tests.dir/flags.make
+CMakeFiles/fifo_tests.dir/src/Workload.cpp.obj: CMakeFiles/fifo_tests.dir/includes_CXX.rsp
+CMakeFiles/fifo_tests.dir/src/Workload.cpp.obj: E:/Data\ structure/adaptive_cache_engine/src/Workload.cpp
+CMakeFiles/fifo_tests.dir/src/Workload.cpp.obj: CMakeFiles/fifo_tests.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/fifo_tests.dir/src/Workload.cpp.obj"
+	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fifo_tests.dir/src/Workload.cpp.obj -MF CMakeFiles\fifo_tests.dir\src\Workload.cpp.obj.d -o CMakeFiles\fifo_tests.dir\src\Workload.cpp.obj -c "E:\Data structure\adaptive_cache_engine\src\Workload.cpp"
+
+CMakeFiles/fifo_tests.dir/src/Workload.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/fifo_tests.dir/src/Workload.cpp.i"
+	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Data structure\adaptive_cache_engine\src\Workload.cpp" > CMakeFiles\fifo_tests.dir\src\Workload.cpp.i
+
+CMakeFiles/fifo_tests.dir/src/Workload.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fifo_tests.dir/src/Workload.cpp.s"
+	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Data structure\adaptive_cache_engine\src\Workload.cpp" -o CMakeFiles\fifo_tests.dir\src\Workload.cpp.s
+
 # Object files for target fifo_tests
 fifo_tests_OBJECTS = \
 "CMakeFiles/fifo_tests.dir/tests/FIFOTests.cpp.obj" \
@@ -168,7 +198,9 @@ fifo_tests_OBJECTS = \
 "CMakeFiles/fifo_tests.dir/src/DoublyLinkedList.cpp.obj" \
 "CMakeFiles/fifo_tests.dir/src/HashTable.cpp.obj" \
 "CMakeFiles/fifo_tests.dir/src/FIFO.cpp.obj" \
-"CMakeFiles/fifo_tests.dir/src/LRU.cpp.obj"
+"CMakeFiles/fifo_tests.dir/src/LRU.cpp.obj" \
+"CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.obj" \
+"CMakeFiles/fifo_tests.dir/src/Workload.cpp.obj"
 
 # External object files for target fifo_tests
 fifo_tests_EXTERNAL_OBJECTS =
@@ -179,11 +211,13 @@ fifo_tests.exe: CMakeFiles/fifo_tests.dir/src/DoublyLinkedList.cpp.obj
 fifo_tests.exe: CMakeFiles/fifo_tests.dir/src/HashTable.cpp.obj
 fifo_tests.exe: CMakeFiles/fifo_tests.dir/src/FIFO.cpp.obj
 fifo_tests.exe: CMakeFiles/fifo_tests.dir/src/LRU.cpp.obj
+fifo_tests.exe: CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.obj
+fifo_tests.exe: CMakeFiles/fifo_tests.dir/src/Workload.cpp.obj
 fifo_tests.exe: CMakeFiles/fifo_tests.dir/build.make
 fifo_tests.exe: CMakeFiles/fifo_tests.dir/linkLibs.rsp
 fifo_tests.exe: CMakeFiles/fifo_tests.dir/objects1.rsp
 fifo_tests.exe: CMakeFiles/fifo_tests.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable fifo_tests.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX executable fifo_tests.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\fifo_tests.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

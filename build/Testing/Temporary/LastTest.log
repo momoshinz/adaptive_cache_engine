@@ -1,10 +1,10 @@
-Start testing: Dec 13 19:38 Iran Standard Time
+Start testing: Dec 14 01:38 Iran Standard Time
 ----------------------------------------------------------
-1/1 Testing: FIFO_Tests
-1/1 Test: FIFO_Tests
+1/4 Testing: FIFO_Tests
+1/4 Test: FIFO_Tests
 Command: "E:/Data structure/adaptive_cache_engine/build/fifo_tests.exe"
 Directory: E:/Data structure/adaptive_cache_engine/build
-"FIFO_Tests" start time: Dec 13 19:38 Iran Standard Time
+"FIFO_Tests" start time: Dec 14 01:38 Iran Standard Time
 Output:
 ----------------------------------------------------------
 ================================
@@ -70,11 +70,189 @@ Failed: 0
 
 All FIFO tests passed!
 <end of output>
-Test time =   3.94 sec
+Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"FIFO_Tests" end time: Dec 13 19:38 Iran Standard Time
-"FIFO_Tests" time elapsed: 00:00:03
+"FIFO_Tests" end time: Dec 14 01:38 Iran Standard Time
+"FIFO_Tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 13 19:38 Iran Standard Time
+2/4 Testing: LRU_Tests
+2/4 Test: LRU_Tests
+Command: "E:/Data structure/adaptive_cache_engine/build/lru_tests.exe"
+Directory: E:/Data structure/adaptive_cache_engine/build
+"LRU_Tests" start time: Dec 14 01:38 Iran Standard Time
+Output:
+----------------------------------------------------------
+================================
+        LRU AUTOMATED TESTS
+================================
+
+--- Initial State Tests ---
+[PASS] New cache should be empty
+[PASS] Cache capacity should be 3
+[PASS] Policy should be LRU
+[PASS] New cache should have no entries
+
+--- PUT and GET Tests ---
+[PASS] PUT should increase cache size
+[PASS] GET should return the correct value
+[PASS] Contains should find an existing key
+[PASS] Contains should reject a missing key
+[PASS] Successful GET should increase hits
+[PASS] GET should return nullopt for a missing key
+[PASS] Failed GET should increase misses
+
+--- Update Existing Key Tests ---
+[PASS] Updating an existing key should not evict
+[PASS] Updating should not change cache size
+[PASS] Updated value should be stored
+[PASS] Updating should move the key to the MRU position
+
+--- LRU GET Order Tests ---
+[PASS] Successful GET should move key to MRU position
+[PASS] Failed GET should not change LRU order
+
+--- LRU Eviction Tests ---
+[PASS] LRU should evict the least recently used value
+[PASS] Least recently used key should be removed
+[PASS] Other entries should remain in cache
+[PASS] Cache size should remain equal to capacity
+[PASS] Eviction counter should increase
+
+--- REMOVE Tests ---
+[PASS] REMOVE should succeed for an existing key
+[PASS] Removed key should not exist
+[PASS] REMOVE should decrease cache size
+[PASS] REMOVE should fail for a missing key
+
+--- CLEAR Tests ---
+[PASS] CLEAR should remove all entries
+[PASS] Entries should be empty after CLEAR
+[PASS] CLEAR should reset all statistics
+
+--- Zero Capacity Tests ---
+[PASS] Zero-capacity cache should not evict anything
+[PASS] Zero-capacity cache should remain empty
+[PASS] Zero-capacity cache should not store entries
+[PASS] Capacity should remain zero
+
+--- Statistics Tests ---
+[PASS] Statistics should report two hits
+[PASS] Statistics should report one miss
+[PASS] GET count should equal hits plus misses
+[PASS] Hit rate should be approximately 66.67 percent
+
+================================
+           TEST SUMMARY
+================================
+Passed: 37
+Failed: 0
+
+All LRU tests passed!
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"LRU_Tests" end time: Dec 14 01:38 Iran Standard Time
+"LRU_Tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: Adaptive_Tests
+3/4 Test: Adaptive_Tests
+Command: "E:/Data structure/adaptive_cache_engine/build/adaptive_tests.exe"
+Directory: E:/Data structure/adaptive_cache_engine/build
+"Adaptive_Tests" start time: Dec 14 01:38 Iran Standard Time
+Output:
+----------------------------------------------------------
+================================
+      ADAPTIVE AUTOMATED TESTS
+================================
+
+--- Initial State Tests ---
+[PASS] New adaptive cache should be empty
+[PASS] Capacity should be 3
+[PASS] Policy should be ADAPTIVE
+[PASS] Initial active policy should be FIFO
+[PASS] Window size should be 5
+[PASS] Evaluation interval should be 2
+
+--- PUT and GET Tests ---
+[PASS] PUT should increase cache size
+[PASS] GET should return the correct value
+[PASS] Contains should find existing key
+[PASS] Successful GET should increase hits
+
+--- Missing Key Tests ---
+[PASS] Missing key should return nullopt
+[PASS] Missing GET should increase misses
+
+--- REMOVE Tests ---
+[PASS] REMOVE should succeed
+[PASS] Removed key should not exist
+[PASS] REMOVE should decrease size
+
+--- CLEAR Tests ---
+[PASS] CLEAR should empty the cache
+[PASS] CLEAR should reset statistics
+[PASS] CLEAR should reset active policy to FIFO
+[PASS] CLEAR should reset switch count
+
+--- Policy Switching Tests ---
+[PASS] Adaptive should switch to LRU when LRU performs better
+[PASS] Switch counter should increase after policy change
+
+================================
+           TEST SUMMARY
+================================
+Passed: 21
+Failed: 0
+
+All Adaptive tests passed!
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"Adaptive_Tests" end time: Dec 14 01:38 Iran Standard Time
+"Adaptive_Tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/4 Testing: Workload_Tests
+4/4 Test: Workload_Tests
+Command: "E:/Data structure/adaptive_cache_engine/build/workload_tests.exe"
+Directory: E:/Data structure/adaptive_cache_engine/build
+"Workload_Tests" start time: Dec 14 01:38 Iran Standard Time
+Output:
+----------------------------------------------------------
+================================
+     WORKLOAD AUTOMATED TESTS
+================================
+
+--- Workload Generation Tests ---
+[PASS] Hot set workload should not be empty
+[PASS] Sequential scan should not be empty
+[PASS] Changing hot set should not be empty
+[PASS] Random workload should not be empty
+[PASS] Sequential scan should generate at least requested length
+[PASS] Same seed should generate identical random workload
+
+--- Workload Parsing Tests ---
+[PASS] Should recognize hot workload
+[PASS] Should recognize scan workload
+[PASS] Should recognize changing workload
+[PASS] Should recognize random workload
+[PASS] Should reject unknown workload
+
+================================
+Passed: 11
+Failed: 0
+================================
+<end of output>
+Test time =   0.13 sec
+----------------------------------------------------------
+Test Passed.
+"Workload_Tests" end time: Dec 14 01:38 Iran Standard Time
+"Workload_Tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 14 01:38 Iran Standard Time

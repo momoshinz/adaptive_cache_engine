@@ -161,6 +161,36 @@ CMakeFiles/adaptive_cache_engine.dir/src/LRU.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/adaptive_cache_engine.dir/src/LRU.cpp.s"
 	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Data structure\adaptive_cache_engine\src\LRU.cpp" -o CMakeFiles\adaptive_cache_engine.dir\src\LRU.cpp.s
 
+CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.obj: CMakeFiles/adaptive_cache_engine.dir/flags.make
+CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.obj: CMakeFiles/adaptive_cache_engine.dir/includes_CXX.rsp
+CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.obj: E:/Data\ structure/adaptive_cache_engine/src/Adaptive.cpp
+CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.obj: CMakeFiles/adaptive_cache_engine.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.obj"
+	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.obj -MF CMakeFiles\adaptive_cache_engine.dir\src\Adaptive.cpp.obj.d -o CMakeFiles\adaptive_cache_engine.dir\src\Adaptive.cpp.obj -c "E:\Data structure\adaptive_cache_engine\src\Adaptive.cpp"
+
+CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.i"
+	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Data structure\adaptive_cache_engine\src\Adaptive.cpp" > CMakeFiles\adaptive_cache_engine.dir\src\Adaptive.cpp.i
+
+CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.s"
+	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Data structure\adaptive_cache_engine\src\Adaptive.cpp" -o CMakeFiles\adaptive_cache_engine.dir\src\Adaptive.cpp.s
+
+CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.obj: CMakeFiles/adaptive_cache_engine.dir/flags.make
+CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.obj: CMakeFiles/adaptive_cache_engine.dir/includes_CXX.rsp
+CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.obj: E:/Data\ structure/adaptive_cache_engine/src/Workload.cpp
+CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.obj: CMakeFiles/adaptive_cache_engine.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.obj"
+	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.obj -MF CMakeFiles\adaptive_cache_engine.dir\src\Workload.cpp.obj.d -o CMakeFiles\adaptive_cache_engine.dir\src\Workload.cpp.obj -c "E:\Data structure\adaptive_cache_engine\src\Workload.cpp"
+
+CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.i"
+	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Data structure\adaptive_cache_engine\src\Workload.cpp" > CMakeFiles\adaptive_cache_engine.dir\src\Workload.cpp.i
+
+CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.s"
+	C:\Users\ITZOOM~1\scoop\apps\mingw\current\bin\C__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Data structure\adaptive_cache_engine\src\Workload.cpp" -o CMakeFiles\adaptive_cache_engine.dir\src\Workload.cpp.s
+
 # Object files for target adaptive_cache_engine
 adaptive_cache_engine_OBJECTS = \
 "CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.obj" \
@@ -168,7 +198,9 @@ adaptive_cache_engine_OBJECTS = \
 "CMakeFiles/adaptive_cache_engine.dir/src/DoublyLinkedList.cpp.obj" \
 "CMakeFiles/adaptive_cache_engine.dir/src/HashTable.cpp.obj" \
 "CMakeFiles/adaptive_cache_engine.dir/src/FIFO.cpp.obj" \
-"CMakeFiles/adaptive_cache_engine.dir/src/LRU.cpp.obj"
+"CMakeFiles/adaptive_cache_engine.dir/src/LRU.cpp.obj" \
+"CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.obj" \
+"CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.obj"
 
 # External object files for target adaptive_cache_engine
 adaptive_cache_engine_EXTERNAL_OBJECTS =
@@ -179,11 +211,13 @@ adaptive_cache_engine.exe: CMakeFiles/adaptive_cache_engine.dir/src/DoublyLinked
 adaptive_cache_engine.exe: CMakeFiles/adaptive_cache_engine.dir/src/HashTable.cpp.obj
 adaptive_cache_engine.exe: CMakeFiles/adaptive_cache_engine.dir/src/FIFO.cpp.obj
 adaptive_cache_engine.exe: CMakeFiles/adaptive_cache_engine.dir/src/LRU.cpp.obj
+adaptive_cache_engine.exe: CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.obj
+adaptive_cache_engine.exe: CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.obj
 adaptive_cache_engine.exe: CMakeFiles/adaptive_cache_engine.dir/build.make
 adaptive_cache_engine.exe: CMakeFiles/adaptive_cache_engine.dir/linkLibs.rsp
 adaptive_cache_engine.exe: CMakeFiles/adaptive_cache_engine.dir/objects1.rsp
 adaptive_cache_engine.exe: CMakeFiles/adaptive_cache_engine.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable adaptive_cache_engine.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="E:\Data structure\adaptive_cache_engine\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX executable adaptive_cache_engine.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\adaptive_cache_engine.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

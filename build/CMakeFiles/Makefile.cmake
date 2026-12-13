@@ -60,4 +60,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
 set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/adaptive_cache_engine.dir/DependInfo.cmake"
   "CMakeFiles/fifo_tests.dir/DependInfo.cmake"
+  "CMakeFiles/lru_tests.dir/DependInfo.cmake"
+  "CMakeFiles/adaptive_tests.dir/DependInfo.cmake"
+  "CMakeFiles/workload_tests.dir/DependInfo.cmake"
   )

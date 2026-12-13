@@ -151,6 +151,78 @@ fifo_tests/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/build
 .PHONY : fifo_tests/fast
 
+#=============================================================================
+# Target rules for targets named lru_tests
+
+# Build rule for target.
+lru_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 lru_tests
+.PHONY : lru_tests
+
+# fast build rule for target.
+lru_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/build
+.PHONY : lru_tests/fast
+
+#=============================================================================
+# Target rules for targets named adaptive_tests
+
+# Build rule for target.
+adaptive_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 adaptive_tests
+.PHONY : adaptive_tests
+
+# fast build rule for target.
+adaptive_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/build
+.PHONY : adaptive_tests/fast
+
+#=============================================================================
+# Target rules for targets named workload_tests
+
+# Build rule for target.
+workload_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 workload_tests
+.PHONY : workload_tests
+
+# fast build rule for target.
+workload_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\workload_tests.dir\build.make CMakeFiles/workload_tests.dir/build
+.PHONY : workload_tests/fast
+
+src/Adaptive.obj: src/Adaptive.cpp.obj
+.PHONY : src/Adaptive.obj
+
+# target to build an object file
+src/Adaptive.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/Adaptive.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/Adaptive.cpp.obj
+.PHONY : src/Adaptive.cpp.obj
+
+src/Adaptive.i: src/Adaptive.cpp.i
+.PHONY : src/Adaptive.i
+
+# target to preprocess a source file
+src/Adaptive.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/Adaptive.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/Adaptive.cpp.i
+.PHONY : src/Adaptive.cpp.i
+
+src/Adaptive.s: src/Adaptive.cpp.s
+.PHONY : src/Adaptive.s
+
+# target to generate assembly for a file
+src/Adaptive.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/Adaptive.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/Adaptive.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/Adaptive.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/Adaptive.cpp.s
+.PHONY : src/Adaptive.cpp.s
+
 src/CacheBase.obj: src/CacheBase.cpp.obj
 .PHONY : src/CacheBase.obj
 
@@ -158,6 +230,8 @@ src/CacheBase.obj: src/CacheBase.cpp.obj
 src/CacheBase.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/CacheBase.cpp.obj
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/CacheBase.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/CacheBase.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/CacheBase.cpp.obj
 .PHONY : src/CacheBase.cpp.obj
 
 src/CacheBase.i: src/CacheBase.cpp.i
@@ -167,6 +241,8 @@ src/CacheBase.i: src/CacheBase.cpp.i
 src/CacheBase.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/CacheBase.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/CacheBase.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/CacheBase.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/CacheBase.cpp.i
 .PHONY : src/CacheBase.cpp.i
 
 src/CacheBase.s: src/CacheBase.cpp.s
@@ -176,6 +252,8 @@ src/CacheBase.s: src/CacheBase.cpp.s
 src/CacheBase.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/CacheBase.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/CacheBase.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/CacheBase.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/CacheBase.cpp.s
 .PHONY : src/CacheBase.cpp.s
 
 src/DoublyLinkedList.obj: src/DoublyLinkedList.cpp.obj
@@ -185,6 +263,8 @@ src/DoublyLinkedList.obj: src/DoublyLinkedList.cpp.obj
 src/DoublyLinkedList.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/DoublyLinkedList.cpp.obj
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/DoublyLinkedList.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/DoublyLinkedList.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/DoublyLinkedList.cpp.obj
 .PHONY : src/DoublyLinkedList.cpp.obj
 
 src/DoublyLinkedList.i: src/DoublyLinkedList.cpp.i
@@ -194,6 +274,8 @@ src/DoublyLinkedList.i: src/DoublyLinkedList.cpp.i
 src/DoublyLinkedList.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/DoublyLinkedList.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/DoublyLinkedList.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/DoublyLinkedList.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/DoublyLinkedList.cpp.i
 .PHONY : src/DoublyLinkedList.cpp.i
 
 src/DoublyLinkedList.s: src/DoublyLinkedList.cpp.s
@@ -203,6 +285,8 @@ src/DoublyLinkedList.s: src/DoublyLinkedList.cpp.s
 src/DoublyLinkedList.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/DoublyLinkedList.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/DoublyLinkedList.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/DoublyLinkedList.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/DoublyLinkedList.cpp.s
 .PHONY : src/DoublyLinkedList.cpp.s
 
 src/FIFO.obj: src/FIFO.cpp.obj
@@ -212,6 +296,8 @@ src/FIFO.obj: src/FIFO.cpp.obj
 src/FIFO.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/FIFO.cpp.obj
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/FIFO.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/FIFO.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/FIFO.cpp.obj
 .PHONY : src/FIFO.cpp.obj
 
 src/FIFO.i: src/FIFO.cpp.i
@@ -221,6 +307,8 @@ src/FIFO.i: src/FIFO.cpp.i
 src/FIFO.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/FIFO.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/FIFO.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/FIFO.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/FIFO.cpp.i
 .PHONY : src/FIFO.cpp.i
 
 src/FIFO.s: src/FIFO.cpp.s
@@ -230,6 +318,8 @@ src/FIFO.s: src/FIFO.cpp.s
 src/FIFO.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/FIFO.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/FIFO.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/FIFO.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/FIFO.cpp.s
 .PHONY : src/FIFO.cpp.s
 
 src/HashTable.obj: src/HashTable.cpp.obj
@@ -239,6 +329,8 @@ src/HashTable.obj: src/HashTable.cpp.obj
 src/HashTable.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/HashTable.cpp.obj
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/HashTable.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/HashTable.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/HashTable.cpp.obj
 .PHONY : src/HashTable.cpp.obj
 
 src/HashTable.i: src/HashTable.cpp.i
@@ -248,6 +340,8 @@ src/HashTable.i: src/HashTable.cpp.i
 src/HashTable.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/HashTable.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/HashTable.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/HashTable.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/HashTable.cpp.i
 .PHONY : src/HashTable.cpp.i
 
 src/HashTable.s: src/HashTable.cpp.s
@@ -257,6 +351,8 @@ src/HashTable.s: src/HashTable.cpp.s
 src/HashTable.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/HashTable.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/HashTable.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/HashTable.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/HashTable.cpp.s
 .PHONY : src/HashTable.cpp.s
 
 src/LRU.obj: src/LRU.cpp.obj
@@ -266,6 +362,8 @@ src/LRU.obj: src/LRU.cpp.obj
 src/LRU.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/LRU.cpp.obj
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/LRU.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/LRU.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/LRU.cpp.obj
 .PHONY : src/LRU.cpp.obj
 
 src/LRU.i: src/LRU.cpp.i
@@ -275,6 +373,8 @@ src/LRU.i: src/LRU.cpp.i
 src/LRU.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/LRU.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/LRU.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/LRU.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/LRU.cpp.i
 .PHONY : src/LRU.cpp.i
 
 src/LRU.s: src/LRU.cpp.s
@@ -284,7 +384,45 @@ src/LRU.s: src/LRU.cpp.s
 src/LRU.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/LRU.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/LRU.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/LRU.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/LRU.cpp.s
 .PHONY : src/LRU.cpp.s
+
+src/Workload.obj: src/Workload.cpp.obj
+.PHONY : src/Workload.obj
+
+# target to build an object file
+src/Workload.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/Workload.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/Workload.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/Workload.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\workload_tests.dir\build.make CMakeFiles/workload_tests.dir/src/Workload.cpp.obj
+.PHONY : src/Workload.cpp.obj
+
+src/Workload.i: src/Workload.cpp.i
+.PHONY : src/Workload.i
+
+# target to preprocess a source file
+src/Workload.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/Workload.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/Workload.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/Workload.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\workload_tests.dir\build.make CMakeFiles/workload_tests.dir/src/Workload.cpp.i
+.PHONY : src/Workload.cpp.i
+
+src/Workload.s: src/Workload.cpp.s
+.PHONY : src/Workload.s
+
+# target to generate assembly for a file
+src/Workload.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/src/Workload.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/src/Workload.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/src/Workload.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\workload_tests.dir\build.make CMakeFiles/workload_tests.dir/src/Workload.cpp.s
+.PHONY : src/Workload.cpp.s
 
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
@@ -310,6 +448,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_cache_engine.dir\build.make CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+tests/AdaptiveTests.obj: tests/AdaptiveTests.cpp.obj
+.PHONY : tests/AdaptiveTests.obj
+
+# target to build an object file
+tests/AdaptiveTests.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/tests/AdaptiveTests.cpp.obj
+.PHONY : tests/AdaptiveTests.cpp.obj
+
+tests/AdaptiveTests.i: tests/AdaptiveTests.cpp.i
+.PHONY : tests/AdaptiveTests.i
+
+# target to preprocess a source file
+tests/AdaptiveTests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/tests/AdaptiveTests.cpp.i
+.PHONY : tests/AdaptiveTests.cpp.i
+
+tests/AdaptiveTests.s: tests/AdaptiveTests.cpp.s
+.PHONY : tests/AdaptiveTests.s
+
+# target to generate assembly for a file
+tests/AdaptiveTests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\adaptive_tests.dir\build.make CMakeFiles/adaptive_tests.dir/tests/AdaptiveTests.cpp.s
+.PHONY : tests/AdaptiveTests.cpp.s
+
 tests/FIFOTests.obj: tests/FIFOTests.cpp.obj
 .PHONY : tests/FIFOTests.obj
 
@@ -334,6 +496,54 @@ tests/FIFOTests.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\fifo_tests.dir\build.make CMakeFiles/fifo_tests.dir/tests/FIFOTests.cpp.s
 .PHONY : tests/FIFOTests.cpp.s
 
+tests/LRUTests.obj: tests/LRUTests.cpp.obj
+.PHONY : tests/LRUTests.obj
+
+# target to build an object file
+tests/LRUTests.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/tests/LRUTests.cpp.obj
+.PHONY : tests/LRUTests.cpp.obj
+
+tests/LRUTests.i: tests/LRUTests.cpp.i
+.PHONY : tests/LRUTests.i
+
+# target to preprocess a source file
+tests/LRUTests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/tests/LRUTests.cpp.i
+.PHONY : tests/LRUTests.cpp.i
+
+tests/LRUTests.s: tests/LRUTests.cpp.s
+.PHONY : tests/LRUTests.s
+
+# target to generate assembly for a file
+tests/LRUTests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\lru_tests.dir\build.make CMakeFiles/lru_tests.dir/tests/LRUTests.cpp.s
+.PHONY : tests/LRUTests.cpp.s
+
+tests/WorkloadTests.obj: tests/WorkloadTests.cpp.obj
+.PHONY : tests/WorkloadTests.obj
+
+# target to build an object file
+tests/WorkloadTests.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\workload_tests.dir\build.make CMakeFiles/workload_tests.dir/tests/WorkloadTests.cpp.obj
+.PHONY : tests/WorkloadTests.cpp.obj
+
+tests/WorkloadTests.i: tests/WorkloadTests.cpp.i
+.PHONY : tests/WorkloadTests.i
+
+# target to preprocess a source file
+tests/WorkloadTests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\workload_tests.dir\build.make CMakeFiles/workload_tests.dir/tests/WorkloadTests.cpp.i
+.PHONY : tests/WorkloadTests.cpp.i
+
+tests/WorkloadTests.s: tests/WorkloadTests.cpp.s
+.PHONY : tests/WorkloadTests.s
+
+# target to generate assembly for a file
+tests/WorkloadTests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\workload_tests.dir\build.make CMakeFiles/workload_tests.dir/tests/WorkloadTests.cpp.s
+.PHONY : tests/WorkloadTests.cpp.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -344,7 +554,13 @@ help:
 	@echo ... rebuild_cache
 	@echo ... test
 	@echo ... adaptive_cache_engine
+	@echo ... adaptive_tests
 	@echo ... fifo_tests
+	@echo ... lru_tests
+	@echo ... workload_tests
+	@echo ... src/Adaptive.obj
+	@echo ... src/Adaptive.i
+	@echo ... src/Adaptive.s
 	@echo ... src/CacheBase.obj
 	@echo ... src/CacheBase.i
 	@echo ... src/CacheBase.s
@@ -360,12 +576,24 @@ help:
 	@echo ... src/LRU.obj
 	@echo ... src/LRU.i
 	@echo ... src/LRU.s
+	@echo ... src/Workload.obj
+	@echo ... src/Workload.i
+	@echo ... src/Workload.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s
+	@echo ... tests/AdaptiveTests.obj
+	@echo ... tests/AdaptiveTests.i
+	@echo ... tests/AdaptiveTests.s
 	@echo ... tests/FIFOTests.obj
 	@echo ... tests/FIFOTests.i
 	@echo ... tests/FIFOTests.s
+	@echo ... tests/LRUTests.obj
+	@echo ... tests/LRUTests.i
+	@echo ... tests/LRUTests.s
+	@echo ... tests/WorkloadTests.obj
+	@echo ... tests/WorkloadTests.i
+	@echo ... tests/WorkloadTests.s
 .PHONY : help
 
 

@@ -1,5 +1,8 @@
 E:/Data structure/adaptive_cache_engine/build/CMakeFiles/adaptive_cache_engine.dir
 E:/Data structure/adaptive_cache_engine/build/CMakeFiles/fifo_tests.dir
+E:/Data structure/adaptive_cache_engine/build/CMakeFiles/lru_tests.dir
+E:/Data structure/adaptive_cache_engine/build/CMakeFiles/adaptive_tests.dir
+E:/Data structure/adaptive_cache_engine/build/CMakeFiles/workload_tests.dir
 E:/Data structure/adaptive_cache_engine/build/CMakeFiles/test.dir
 E:/Data structure/adaptive_cache_engine/build/CMakeFiles/edit_cache.dir
 E:/Data structure/adaptive_cache_engine/build/CMakeFiles/rebuild_cache.dir
