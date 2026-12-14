@@ -1,4 +1,4 @@
-#include "Workload.h"
+#include "WorkLoad.h"
 
 #include <algorithm>
 #include <cctype>

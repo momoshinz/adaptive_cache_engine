@@ -2,7 +2,7 @@
 #include "FIFO.h"
 #include "LRU.h"
 #include "Adaptive.h"
-#include "Workload.h"
+#include "WorkLoad.h"
 
 #include <iostream>
 #include <sstream>
@@ -199,27 +199,32 @@ void printAdaptiveInfo(const ICache &cache)
     }
 }
 
-void executeRequests(ICache &cache,
-                     const vector<Request> &requests)
+void executeRequests(ICache &cache, const std::vector<Request> &requests)
 {
-    for (const Request &request : requests)
+    for (const auto &request : requests)
     {
         switch (request.type)
         {
         case RequestType::Get:
+        {
             if (!cache.get(request.key).has_value())
             {
                 cache.put(request.key, request.key);
             }
             break;
+        }
 
         case RequestType::Put:
+        {
             cache.put(request.key, request.value);
             break;
+        }
 
         case RequestType::Remove:
+        {
             cache.remove(request.key);
             break;
+        }
         }
     }
 }

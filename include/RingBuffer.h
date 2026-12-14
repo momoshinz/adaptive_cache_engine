@@ -60,8 +60,12 @@ public:
     std::vector<T> snapshot() const
     {
         std::vector<T> result;
-
         result.reserve(count);
+
+        if (cap == 0)
+        {
+            return result;
+        }
 
         for (std::size_t i = 0; i < count; ++i)
         {

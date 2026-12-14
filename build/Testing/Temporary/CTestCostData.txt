@@ -1,5 +1,5 @@
-FIFO_Tests 8 0.00206826
-LRU_Tests 6 0.00510587
-Adaptive_Tests 4 0.00504522
-Workload_Tests 2 0.065997
+FIFO_Tests 9 1.12833
+LRU_Tests 7 0.1388
+Adaptive_Tests 5 1.7933
+Workload_Tests 3 0.87392
 ---

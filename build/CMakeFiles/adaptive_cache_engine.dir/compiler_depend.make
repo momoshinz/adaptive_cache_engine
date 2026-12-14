@@ -993,9 +993,11 @@ CMakeFiles/adaptive_cache_engine.dir/src/Workload.cpp.obj: E:/Data\ structure/ad
   E:/Data\ structure/adaptive_cache_engine/include/WorkLoad.h
 
 CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.obj: E:/Data\ structure/adaptive_cache_engine/src/main.cpp \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/algorithm \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/backward/auto_ptr.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/backward/binders.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bit \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/algorithmfwd.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/align.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/alloc_traits.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/allocated_ptr.h \
@@ -1008,6 +1010,7 @@ CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.obj: E:/Data\ structure/adapti
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/basic_string.tcc \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/char_traits.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/charconv.h \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/codecvt.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/concept_check.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/cpp_type_traits.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/cxxabi_forced.h \
@@ -1025,8 +1028,11 @@ CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.obj: E:/Data\ structure/adapti
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/istream.tcc \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/locale_classes.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/locale_classes.tcc \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/locale_conv.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/locale_facets.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/locale_facets.tcc \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/locale_facets_nonio.h \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/locale_facets_nonio.tcc \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/localefwd.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/memory_resource.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/memoryfwd.h \
@@ -1042,6 +1048,7 @@ CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.obj: E:/Data\ structure/adapti
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/postypes.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/predefined_ops.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/ptr_traits.h \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/quoted_string.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/range_access.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/refwrap.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/requires_hosted.h \
@@ -1053,10 +1060,12 @@ CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.obj: E:/Data\ structure/adapti
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stdexcept_except.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stdexcept_throw.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stdexcept_throwfwd.h \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stl_algo.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stl_algobase.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stl_bvector.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stl_construct.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stl_function.h \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stl_heap.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stl_iterator.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stl_iterator_base_funcs.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stl_iterator_base_types.h \
@@ -1070,6 +1079,7 @@ CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.obj: E:/Data\ structure/adapti
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/streambuf_iterator.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/string_view.tcc \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stringfwd.h \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/uniform_int_dist.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/unique_ptr.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/uses_allocator.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/uses_allocator_args.h \
@@ -1083,6 +1093,7 @@ CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.obj: E:/Data\ structure/adapti
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/cstddef \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/cstdio \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/cstdlib \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/ctime \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/cwchar \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/cwctype \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/debug/assertions.h \
@@ -1096,16 +1107,19 @@ CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.obj: E:/Data\ structure/adapti
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/ext/string_conversions.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/ext/type_traits.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/initializer_list \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/iomanip \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/ios \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/iosfwd \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/iostream \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/istream \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/limits \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/locale \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/memory \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/new \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/optional \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/ostream \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/pstl/execution_defs.h \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/pstl/glue_algorithm_defs.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/pstl/glue_memory_defs.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/pstl/pstl_config.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/sstream \
@@ -1130,7 +1144,9 @@ CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.obj: E:/Data\ structure/adapti
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/error_constants.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/gthr-default.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/gthr.h \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/messages_members.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/os_defines.h \
+  C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/time_members.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/limits.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/mm_malloc.h \
   C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/stddef.h \
@@ -1183,7 +1199,8 @@ CMakeFiles/adaptive_cache_engine.dir/src/main.cpp.obj: E:/Data\ structure/adapti
   E:/Data\ structure/adaptive_cache_engine/include/HashTable.h \
   E:/Data\ structure/adaptive_cache_engine/include/LRU.h \
   E:/Data\ structure/adaptive_cache_engine/include/Node.h \
-  E:/Data\ structure/adaptive_cache_engine/include/RingBuffer.h
+  E:/Data\ structure/adaptive_cache_engine/include/RingBuffer.h \
+  E:/Data\ structure/adaptive_cache_engine/include/WorkLoad.h
 
 
 C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/cstddef:
@@ -1496,6 +1513,8 @@ C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32
 
 C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/stddef.h:
 
+C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/quoted_string.h:
+
 C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/x86_64-w64-mingw32/include/swprintf.inl:
 
 C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/syslimits.h:
@@ -1598,6 +1617,8 @@ C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32
 
 C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/unordered_map:
 
+C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/ctime:
+
 E:/Data\ structure/adaptive_cache_engine/src/LRU.cpp:
 
 E:/Data\ structure/adaptive_cache_engine/src/Workload.cpp:
@@ -1684,4 +1705,18 @@ C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32
 
 C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/x86_64-w64-mingw32/include/math.h:
 
+C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/locale_conv.h:
+
+C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/locale:
+
+C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/locale_facets_nonio.h:
+
+C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/locale_facets_nonio.tcc:
+
+C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/iomanip:
+
 C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/iostream:
+
+C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/messages_members.h:
+
+C:/Users/IT\ ZOOM/scoop/apps/mingw/16.1.0-rt_v14-rev1/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/time_members.h:

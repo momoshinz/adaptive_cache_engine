@@ -1,10 +1,10 @@
-Start testing: Dec 14 01:38 Iran Standard Time
+Start testing: Dec 14 18:17 Iran Standard Time
 ----------------------------------------------------------
 1/4 Testing: FIFO_Tests
 1/4 Test: FIFO_Tests
 Command: "E:/Data structure/adaptive_cache_engine/build/fifo_tests.exe"
 Directory: E:/Data structure/adaptive_cache_engine/build
-"FIFO_Tests" start time: Dec 14 01:38 Iran Standard Time
+"FIFO_Tests" start time: Dec 14 18:17 Iran Standard Time
 Output:
 ----------------------------------------------------------
 ================================
@@ -70,18 +70,18 @@ Failed: 0
 
 All FIFO tests passed!
 <end of output>
-Test time =   0.02 sec
+Test time =  10.15 sec
 ----------------------------------------------------------
 Test Passed.
-"FIFO_Tests" end time: Dec 14 01:38 Iran Standard Time
-"FIFO_Tests" time elapsed: 00:00:00
+"FIFO_Tests" end time: Dec 14 18:17 Iran Standard Time
+"FIFO_Tests" time elapsed: 00:00:10
 ----------------------------------------------------------
 
 2/4 Testing: LRU_Tests
 2/4 Test: LRU_Tests
 Command: "E:/Data structure/adaptive_cache_engine/build/lru_tests.exe"
 Directory: E:/Data structure/adaptive_cache_engine/build
-"LRU_Tests" start time: Dec 14 01:38 Iran Standard Time
+"LRU_Tests" start time: Dec 14 18:17 Iran Standard Time
 Output:
 ----------------------------------------------------------
 ================================
@@ -151,10 +151,10 @@ Failed: 0
 
 All LRU tests passed!
 <end of output>
-Test time =   0.03 sec
+Test time =   0.97 sec
 ----------------------------------------------------------
 Test Passed.
-"LRU_Tests" end time: Dec 14 01:38 Iran Standard Time
+"LRU_Tests" end time: Dec 14 18:17 Iran Standard Time
 "LRU_Tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -162,7 +162,7 @@ Test Passed.
 3/4 Test: Adaptive_Tests
 Command: "E:/Data structure/adaptive_cache_engine/build/adaptive_tests.exe"
 Directory: E:/Data structure/adaptive_cache_engine/build
-"Adaptive_Tests" start time: Dec 14 01:38 Iran Standard Time
+"Adaptive_Tests" start time: Dec 14 18:17 Iran Standard Time
 Output:
 ----------------------------------------------------------
 ================================
@@ -202,26 +202,32 @@ Output:
 [PASS] Adaptive should switch to LRU when LRU performs better
 [PASS] Switch counter should increase after policy change
 
+--- Eviction Tests ---
+[PASS] Cache size should not exceed capacity
+[PASS] Oldest FIFO entry should be evicted
+[PASS] New entries should remain in cache
+[PASS] Eviction counter should increase
+
 ================================
            TEST SUMMARY
 ================================
-Passed: 21
+Passed: 25
 Failed: 0
 
 All Adaptive tests passed!
 <end of output>
-Test time =   0.02 sec
+Test time =   8.97 sec
 ----------------------------------------------------------
 Test Passed.
-"Adaptive_Tests" end time: Dec 14 01:38 Iran Standard Time
-"Adaptive_Tests" time elapsed: 00:00:00
+"Adaptive_Tests" end time: Dec 14 18:17 Iran Standard Time
+"Adaptive_Tests" time elapsed: 00:00:08
 ----------------------------------------------------------
 
 4/4 Testing: Workload_Tests
 4/4 Test: Workload_Tests
 Command: "E:/Data structure/adaptive_cache_engine/build/workload_tests.exe"
 Directory: E:/Data structure/adaptive_cache_engine/build
-"Workload_Tests" start time: Dec 14 01:38 Iran Standard Time
+"Workload_Tests" start time: Dec 14 18:17 Iran Standard Time
 Output:
 ----------------------------------------------------------
 ================================
@@ -248,11 +254,11 @@ Passed: 11
 Failed: 0
 ================================
 <end of output>
-Test time =   0.13 sec
+Test time =   2.62 sec
 ----------------------------------------------------------
 Test Passed.
-"Workload_Tests" end time: Dec 14 01:38 Iran Standard Time
-"Workload_Tests" time elapsed: 00:00:00
+"Workload_Tests" end time: Dec 14 18:17 Iran Standard Time
+"Workload_Tests" time elapsed: 00:00:02
 ----------------------------------------------------------
 
-End testing: Dec 14 01:38 Iran Standard Time
+End testing: Dec 14 18:17 Iran Standard Time
