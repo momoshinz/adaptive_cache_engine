@@ -2,7 +2,7 @@
 #include "FIFO.h"
 #include "LRU.h"
 #include "Adaptive.h"
-#include "WorkLoad.h"
+#include "Workload.h"
 
 #include <iostream>
 #include <sstream>
@@ -15,7 +15,8 @@
 
 using namespace std;
 
-// Convert command to uppercase
+const size_t DEFAULT_LENGTH = 1000;
+
 string toUpper(string text)
 {
     transform(text.begin(), text.end(), text.begin(),
@@ -27,7 +28,6 @@ string toUpper(string text)
     return text;
 }
 
-// Remove spaces from the beginning and end
 string trim(const string &text)
 {
     const size_t first = text.find_first_not_of(" \t\r\n");
@@ -40,7 +40,6 @@ string trim(const string &text)
     return text.substr(first, last - first + 1);
 }
 
-// Read a non-negative size value
 bool parseSize(const string &text, size_t &result)
 {
     if (text.empty() || text[0] == '-')
@@ -66,7 +65,6 @@ bool parseSize(const string &text, size_t &result)
     }
 }
 
-// Read an unsigned seed
 bool parseSeed(const string &text, unsigned &result)
 {
     size_t value;
@@ -81,24 +79,23 @@ bool parseSeed(const string &text, unsigned &result)
     return true;
 }
 
-// Display available commands
 void printHelp()
 {
     cout << "\n========== CACHE ENGINE ==========\n";
 
-    cout << "CREATE <capacity> <FIFO|LRU|ADAPTIVE>\n";
+    cout << "CREATE <capacity>\n";
     cout << "PUT <key> <value>\n";
     cout << "GET <key>\n";
     cout << "REMOVE <key>\n";
 
     cout << "DISPLAY\n";
     cout << "STATS\n";
-    cout << "MODE\n";
+    cout << "MODE <FIFO|LRU|ADAPTIVE>\n";
     cout << "CLEAR\n";
 
-    cout << "SEED <hot|scan|changing|random> <length> <seed>\n";
-    cout << "REPLAY <filename>\n";
-    cout << "COMPARE <hot|scan|changing|random> <length> <seed>\n";
+    cout << "SEED <value>\n";
+    cout << "REPLAY <hot|scan|changing|random|last|filename> [length]\n";
+    cout << "COMPARE <hot|scan|changing|random|last|filename> [length]\n";
 
     cout << "HELP\n";
     cout << "EXIT\n";
@@ -106,7 +103,66 @@ void printHelp()
     cout << "==================================\n";
 }
 
-// Display cache statistics
+unique_ptr<ICache> createCache(Policy policy, size_t capacity)
+{
+    if (policy == Policy::LRU)
+        return make_unique<LRU>(capacity);
+
+    if (policy == Policy::ADAPTIVE)
+        return make_unique<Adaptive>(capacity);
+
+    return make_unique<FIFO>(capacity);
+}
+
+Policy effectivePolicy(const ICache &cache)
+{
+    if (cache.policy() == Policy::ADAPTIVE)
+    {
+        const Adaptive *adaptive =
+            dynamic_cast<const Adaptive *>(&cache);
+
+        if (adaptive != nullptr)
+            return adaptive->currentPolicy();
+    }
+
+    return cache.policy();
+}
+
+Entries evictionOrder(const ICache &cache)
+{
+    Entries items = cache.entries();
+
+    if (effectivePolicy(cache) == Policy::LRU)
+        reverse(items.begin(), items.end());
+
+    return items;
+}
+
+void changeMode(unique_ptr<ICache> &cache, Policy newPolicy)
+{
+    unique_ptr<ICache> next = createCache(newPolicy, cache->capacity());
+
+    for (const auto &item : evictionOrder(*cache))
+    {
+        next->put(item.first, item.second);
+    }
+
+    next->setStats(cache->stats());
+
+    cache = move(next);
+}
+
+string modeLabel(const ICache &cache)
+{
+    if (cache.policy() == Policy::ADAPTIVE)
+    {
+        return string("ADAPTIVE (active: ") +
+               policyName(effectivePolicy(cache)) + ")";
+    }
+
+    return policyName(cache.policy());
+}
+
 void printStats(const Stats &s)
 {
     cout << "Hits: " << s.hits << '\n';
@@ -114,11 +170,35 @@ void printStats(const Stats &s)
     cout << "Evictions: " << s.evictions << '\n';
     cout << "Total Gets: " << s.gets() << '\n';
 
-    cout << fixed << setprecision(2);
-    cout << "Hit Rate: " << s.hitRate() << "%\n";
+    if (s.gets() == 0)
+    {
+        cout << "Hit Rate: N/A\n";
+    }
+    else
+    {
+        cout << fixed << setprecision(2);
+        cout << "Hit Rate: " << s.hitRate() << "%\n";
+    }
 }
 
-// Execute a list of requests on a cache
+void printAdaptiveInfo(const ICache &cache)
+{
+    if (cache.policy() != Policy::ADAPTIVE)
+        return;
+
+    const Adaptive *adaptive =
+        dynamic_cast<const Adaptive *>(&cache);
+
+    if (adaptive != nullptr)
+    {
+        cout << "Active Policy: "
+             << policyName(adaptive->currentPolicy()) << '\n';
+
+        cout << "Policy Switches: "
+             << adaptive->switchCount() << '\n';
+    }
+}
+
 void executeRequests(ICache &cache,
                      const vector<Request> &requests)
 {
@@ -127,7 +207,10 @@ void executeRequests(ICache &cache,
         switch (request.type)
         {
         case RequestType::Get:
-            cache.get(request.key);
+            if (!cache.get(request.key).has_value())
+            {
+                cache.put(request.key, request.key);
+            }
             break;
 
         case RequestType::Put:
@@ -141,64 +224,15 @@ void executeRequests(ICache &cache,
     }
 }
 
-// Prepare a cache with up to capacity distinct keys.
-// This preparation is not included in the statistics.
-void warmUpCache(ICache &cache,
-                 const vector<Request> &requests)
-{
-    vector<string> loadedKeys;
-
-    for (const Request &request : requests)
-    {
-        if (loadedKeys.size() >= cache.capacity())
-            break;
-
-        bool alreadyExists =
-            find(loadedKeys.begin(),
-                 loadedKeys.end(),
-                 request.key) != loadedKeys.end();
-
-        if (!alreadyExists)
-        {
-            string value = request.key;
-
-            if (request.type == RequestType::Put)
-                value = request.value;
-
-            cache.put(request.key, value);
-            loadedKeys.push_back(request.key);
-        }
-    }
-
-    // Exclude warm-up operations from the comparison statistics.
-    cache.setStats(Stats{});
-}
-
-// Display results of one cache
 void printComparisonResult(const string &name,
                            const ICache &cache)
 {
     cout << "\n---------- " << name << " ----------\n";
 
     printStats(cache.stats());
-
-    if (cache.policy() == Policy::ADAPTIVE)
-    {
-        const Adaptive *adaptive =
-            dynamic_cast<const Adaptive *>(&cache);
-
-        if (adaptive != nullptr)
-        {
-            cout << "Final Active Policy: "
-                 << policyName(adaptive->currentPolicy()) << '\n';
-
-            cout << "Policy Switches: "
-                 << adaptive->switchCount() << '\n';
-        }
-    }
+    printAdaptiveInfo(cache);
 }
 
-// Compare FIFO, LRU and Adaptive
 void comparePolicies(size_t capacity,
                      const vector<Request> &requests)
 {
@@ -206,12 +240,6 @@ void comparePolicies(size_t capacity,
     LRU lru(capacity);
     Adaptive adaptive(capacity);
 
-    // Give all caches the same initial contents.
-    warmUpCache(fifo, requests);
-    warmUpCache(lru, requests);
-    warmUpCache(adaptive, requests);
-
-    // Execute exactly the same requests.
     executeRequests(fifo, requests);
     executeRequests(lru, requests);
     executeRequests(adaptive, requests);
@@ -225,12 +253,17 @@ void comparePolicies(size_t capacity,
     cout << "\n========================================\n";
 }
 
-// Display current cache contents
 void displayCache(const ICache &cache)
 {
-    Entries items = cache.entries();
+    Entries items = evictionOrder(cache);
 
     cout << "\n========== CACHE CONTENTS ==========\n";
+    cout << "Mode: " << modeLabel(cache) << '\n';
+
+    if (effectivePolicy(cache) == Policy::LRU)
+        cout << "Order: least recently used -> most recently used\n";
+    else
+        cout << "Order: oldest -> newest\n";
 
     if (items.empty())
     {
@@ -245,48 +278,84 @@ void displayCache(const ICache &cache)
         }
     }
 
+    cout << "Size: " << cache.size() << "/" << cache.capacity() << '\n';
     cout << "====================================\n";
 }
 
-// Display current cache mode
-void displayMode(const ICache &cache)
+bool resolveRequests(const string &argument,
+                     size_t capacity,
+                     unsigned seed,
+                     vector<Request> &lastRequests,
+                     vector<Request> &result)
 {
-    cout << "\n========== CACHE MODE ==========\n";
+    stringstream parts(argument);
 
-    if (cache.policy() == Policy::ADAPTIVE)
+    string first;
+    parts >> first;
+
+    if (toUpper(first) == "LAST")
     {
-        const Adaptive *adaptive =
-            dynamic_cast<const Adaptive *>(&cache);
-
-        cout << "Cache Type: ADAPTIVE\n";
-
-        if (adaptive != nullptr)
+        if (lastRequests.empty())
         {
-            cout << "Active Policy: "
-                 << policyName(adaptive->currentPolicy()) << '\n';
-
-            cout << "Policy Switches: "
-                 << adaptive->switchCount() << '\n';
-
-            cout << "Window Size: "
-                 << adaptive->windowSize() << '\n';
-
-            cout << "Evaluation Interval: "
-                 << adaptive->evaluateEvery() << '\n';
+            cout << "There is no previous sequence to replay.\n";
+            return false;
         }
-    }
-    else
-    {
-        cout << "Cache Type: "
-             << policyName(cache.policy()) << '\n';
+
+        result = lastRequests;
+        return true;
     }
 
-    cout << "================================\n";
+    auto workloadType = parseWorkload(first);
+
+    if (workloadType.has_value())
+    {
+        size_t length = DEFAULT_LENGTH;
+        string lengthText;
+
+        if (parts >> lengthText)
+        {
+            if (!parseSize(lengthText, length) || length == 0)
+            {
+                cout << "Length must be a positive integer.\n";
+                return false;
+            }
+        }
+
+        result = generateWorkload(*workloadType, capacity, length, seed);
+        lastRequests = result;
+        return true;
+    }
+
+    string path = argument;
+
+    if (path.size() >= 2 &&
+        path.front() == '"' &&
+        path.back() == '"')
+    {
+        path = path.substr(1, path.size() - 2);
+    }
+
+    string error;
+
+    if (!loadRequestsFile(path, result, error))
+    {
+        cout << "'" << argument
+             << "' is not a workload (hot | scan | changing | random | last)"
+             << " and could not be loaded as a file: "
+             << error << '\n';
+        return false;
+    }
+
+    lastRequests = result;
+    return true;
 }
 
 int main()
 {
     unique_ptr<ICache> cache;
+    Policy mode = Policy::FIFO;
+    unsigned seed = 42;
+    vector<Request> lastRequests;
 
     string line;
 
@@ -311,66 +380,99 @@ int main()
         if (command.empty())
             continue;
 
-        // EXIT
         if (command == "EXIT")
         {
             cout << "Exiting Cache Engine...\n";
             break;
         }
 
-        // HELP
         else if (command == "HELP")
         {
             printHelp();
         }
 
-        // CREATE
         else if (command == "CREATE")
         {
             string capacityText;
-            string selectedPolicy;
-
+            string extra;
             size_t capacity;
 
-            if (!(ss >> capacityText >> selectedPolicy) ||
-                !parseSize(capacityText, capacity))
+            if (!(ss >> capacityText) ||
+                (ss >> extra) ||
+                !parseSize(capacityText, capacity) ||
+                capacity == 0)
             {
-                cout << "Usage: CREATE <capacity> <FIFO|LRU|ADAPTIVE>\n";
+                cout << "Usage: CREATE <capacity>"
+                     << " (capacity must be a positive integer)\n";
                 continue;
             }
 
-            selectedPolicy = toUpper(selectedPolicy);
-
-            if (selectedPolicy == "FIFO")
-            {
-                cache = make_unique<FIFO>(capacity);
-            }
-            else if (selectedPolicy == "LRU")
-            {
-                cache = make_unique<LRU>(capacity);
-            }
-            else if (selectedPolicy == "ADAPTIVE")
-            {
-                cache = make_unique<Adaptive>(capacity);
-            }
-            else
-            {
-                cout << "Unknown policy!\n";
-                continue;
-            }
+            cache = createCache(mode, capacity);
 
             cout << "Cache created successfully!\n";
             cout << "Capacity: " << capacity << '\n';
-            cout << "Policy: " << selectedPolicy << '\n';
+            cout << "Mode: " << policyName(mode) << '\n';
         }
 
-        // All remaining commands require an existing cache.
+        else if (command == "MODE")
+        {
+            string modeText;
+            string extra;
+
+            if (!(ss >> modeText) || (ss >> extra))
+            {
+                cout << "Usage: MODE <FIFO|LRU|ADAPTIVE>\n";
+                continue;
+            }
+
+            modeText = toUpper(modeText);
+
+            Policy newMode;
+
+            if (modeText == "FIFO")
+                newMode = Policy::FIFO;
+            else if (modeText == "LRU")
+                newMode = Policy::LRU;
+            else if (modeText == "ADAPTIVE")
+                newMode = Policy::ADAPTIVE;
+            else
+            {
+                cout << "Usage: MODE <FIFO|LRU|ADAPTIVE>\n";
+                continue;
+            }
+
+            if (cache && cache->policy() != newMode)
+                changeMode(cache, newMode);
+
+            mode = newMode;
+
+            cout << "Mode changed to " << policyName(newMode) << '\n';
+        }
+
+        else if (command == "SEED")
+        {
+            string seedText;
+            string extra;
+            unsigned value;
+
+            if (!(ss >> seedText) ||
+                (ss >> extra) ||
+                !parseSeed(seedText, value))
+            {
+                cout << "Usage: SEED <non-negative integer>\n";
+                continue;
+            }
+
+            seed = value;
+
+            cout << "Seed set to " << seed << '\n';
+        }
+
         else if (!cache)
         {
             cout << "Please create a cache first using CREATE.\n";
         }
 
-        // PUT
         else if (command == "PUT")
         {
             string key;
@@ -402,7 +504,6 @@ int main()
             }
         }
 
-        // GET
         else if (command == "GET")
         {
             string key;
@@ -417,15 +518,14 @@ int main()
 
             if (result.has_value())
             {
-                cout << "Value: " << *result << '\n';
+                cout << "Cache Hit - Value: " << *result << '\n';
             }
             else
             {
-                cout << "Key not found!\n";
+                cout << "Cache Miss - key not found!\n";
             }
         }
 
-        // REMOVE
         else if (command == "REMOVE")
         {
             string key;
@@ -442,11 +542,10 @@ int main()
             }
             else
             {
-                cout << "Key not found!\n";
+                cout << "Key not found! Cache unchanged.\n";
             }
         }
 
-        // CLEAR
         else if (command == "CLEAR")
         {
             cache->clear();
@@ -454,104 +553,53 @@ int main()
             cout << "Cache cleared successfully.\n";
         }
 
-        // DISPLAY
         else if (command == "DISPLAY")
         {
             displayCache(*cache);
         }
 
-        // MODE
-        else if (command == "MODE")
-        {
-            displayMode(*cache);
-        }
-
-        // STATS
         else if (command == "STATS")
         {
             cout << "\n========== CACHE STATS ==========\n";
 
+            cout << "Mode: " << modeLabel(*cache) << '\n';
+            cout << "Capacity: " << cache->capacity() << '\n';
+            cout << "Current Entries: " << cache->size() << '\n';
+
             printStats(cache->stats());
+
+            if (cache->policy() == Policy::ADAPTIVE)
+            {
+                const Adaptive *adaptive =
+                    dynamic_cast<const Adaptive *>(cache.get());
+
+                if (adaptive != nullptr)
+                {
+                    cout << "Policy Switches: "
+                         << adaptive->switchCount() << '\n';
+                }
+            }
 
             cout << "=================================\n";
         }
 
-        // SEED
-        else if (command == "SEED")
-        {
-            string workloadText;
-            string lengthText;
-            string seedText;
-
-            size_t length;
-            unsigned seed;
-
-            if (!(ss >> workloadText >> lengthText >> seedText) ||
-                !parseSize(lengthText, length) ||
-                !parseSeed(seedText, seed))
-            {
-                cout << "Usage: SEED <hot|scan|changing|random> <length> <seed>\n";
-                continue;
-            }
-
-            auto workloadType = parseWorkload(workloadText);
-
-            if (!workloadType.has_value())
-            {
-                cout << "Unknown workload type!\n";
-                continue;
-            }
-
-            vector<Request> requests =
-                generateWorkload(*workloadType,
-                                 cache->capacity(),
-                                 length,
-                                 seed);
-
-            executeRequests(*cache, requests);
-
-            cout << "\nWorkload executed successfully!\n";
-            cout << "Workload: "
-                 << workloadName(*workloadType) << '\n';
-
-            cout << "Generated Requests: "
-                 << requests.size() << '\n';
-
-            cout << "Seed: " << seed << '\n';
-
-            cout << "\nUpdated Statistics:\n";
-            printStats(cache->stats());
-        }
-
-        // REPLAY
         else if (command == "REPLAY")
         {
-            string path;
-            getline(ss, path);
+            string argument;
+            getline(ss, argument);
+            argument = trim(argument);
 
-            path = trim(path);
-
-            // Allow a filename surrounded by quotation marks.
-            if (path.size() >= 2 &&
-                path.front() == '"' &&
-                path.back() == '"')
+            if (argument.empty())
             {
-                path = path.substr(1, path.size() - 2);
-            }
-
-            if (path.empty())
-            {
-                cout << "Usage: REPLAY <filename>\n";
+                cout << "Usage: REPLAY <hot|scan|changing|random|last|filename> [length]\n";
                 continue;
             }
 
             vector<Request> requests;
-            string error;
 
-            if (!loadRequestsFile(path, requests, error))
+            if (!resolveRequests(argument, cache->capacity(),
+                                 seed, lastRequests, requests))
             {
-                cout << "Could not load requests: "
-                     << error << '\n';
                 continue;
             }
 
@@ -563,57 +611,39 @@ int main()
 
             cout << "\nUpdated Statistics:\n";
             printStats(cache->stats());
+            printAdaptiveInfo(*cache);
         }
 
-        // COMPARE
         else if (command == "COMPARE")
         {
-            string workloadText;
-            string lengthText;
-            string seedText;
+            string argument;
+            getline(ss, argument);
+            argument = trim(argument);
 
-            size_t length;
-            unsigned seed;
-
-            if (!(ss >> workloadText >> lengthText >> seedText) ||
-                !parseSize(lengthText, length) ||
-                !parseSeed(seedText, seed))
+            if (argument.empty())
             {
-                cout << "Usage: COMPARE <hot|scan|changing|random> <length> <seed>\n";
+                cout << "Usage: COMPARE <hot|scan|changing|random|last|filename> [length]\n";
                 continue;
             }
 
-            auto workloadType = parseWorkload(workloadText);
+            vector<Request> requests;
 
-            if (!workloadType.has_value())
+            if (!resolveRequests(argument, cache->capacity(),
+                                 seed, lastRequests, requests))
             {
-                cout << "Unknown workload type!\n";
                 continue;
             }
-
-            vector<Request> requests =
-                generateWorkload(*workloadType,
-                                 cache->capacity(),
-                                 length,
-                                 seed);
 
             cout << "\nStarting policy comparison...\n";
-
-            cout << "Workload: "
-                 << workloadName(*workloadType) << '\n';
-
             cout << "Requests: "
                  << requests.size() << '\n';
-
             cout << "Capacity: "
                  << cache->capacity() << '\n';
-
             cout << "Seed: " << seed << '\n';
 
             comparePolicies(cache->capacity(), requests);
         }
 
-        // Unknown command
         else
         {
             cout << "Unknown command. Type HELP to see commands.\n";

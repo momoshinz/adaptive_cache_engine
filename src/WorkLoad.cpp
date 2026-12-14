@@ -61,7 +61,7 @@ std::string letterKey(std::size_t i)
 
     return "K" + std::to_string(i);
 }
-} // namespace
+}
 
 const char *workloadName(WorkloadType t)
 {
