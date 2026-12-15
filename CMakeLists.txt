@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.10)
 
 project(AdaptiveCacheEngine)
@@ -15,7 +14,7 @@ set(CORE_SOURCES
     src/FIFO.cpp
     src/LRU.cpp
     src/Adaptive.cpp
-    src/Workload.cpp
+    src/WorkLoad.cpp
 )
 
 add_executable(adaptive_cache_engine
@@ -57,7 +56,20 @@ add_test(
 
 add_executable(workload_tests
     tests/WorkloadTests.cpp
-    src/Workload.cpp
+    src/WorkLoad.cpp
 )
 
-add_test(NAME Workload_Tests COMMAND workload_tests)
+add_test(
+    NAME Workload_Tests
+    COMMAND workload_tests
+)
+
+add_executable(datastructures_tests
+    tests/DataStructuresTests.cpp
+    ${CORE_SOURCES}
+)
+
+add_test(
+    NAME DataStructures_Tests
+    COMMAND datastructures_tests
+)
