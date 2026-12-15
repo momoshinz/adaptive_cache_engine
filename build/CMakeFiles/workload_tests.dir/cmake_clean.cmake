@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/workload_tests.dir/src/Workload.cpp.obj"
-  "CMakeFiles/workload_tests.dir/src/Workload.cpp.obj.d"
+  "CMakeFiles/workload_tests.dir/src/WorkLoad.cpp.obj"
+  "CMakeFiles/workload_tests.dir/src/WorkLoad.cpp.obj.d"
   "CMakeFiles/workload_tests.dir/tests/WorkloadTests.cpp.obj"
   "CMakeFiles/workload_tests.dir/tests/WorkloadTests.cpp.obj.d"
   "libworkload_tests.dll.a"

@@ -1,10 +1,10 @@
-Start testing: Dec 14 18:17 Iran Standard Time
+Start testing: Dec 15 01:22 Pacific Standard Time
 ----------------------------------------------------------
-1/4 Testing: FIFO_Tests
-1/4 Test: FIFO_Tests
-Command: "E:/Data structure/adaptive_cache_engine/build/fifo_tests.exe"
-Directory: E:/Data structure/adaptive_cache_engine/build
-"FIFO_Tests" start time: Dec 14 18:17 Iran Standard Time
+1/5 Testing: FIFO_Tests
+1/5 Test: FIFO_Tests
+Command: "C:/Users/Meta/Desktop/adaptive_cache_engine/projects/adaptive_cache_engine/build/fifo_tests.exe"
+Directory: C:/Users/Meta/Desktop/adaptive_cache_engine/projects/adaptive_cache_engine/build
+"FIFO_Tests" start time: Dec 15 01:22 Pacific Standard Time
 Output:
 ----------------------------------------------------------
 ================================
@@ -62,26 +62,49 @@ Output:
 [PASS] GET count should equal hits plus misses
 [PASS] Hit rate should be approximately 66.67 percent
 
+--- FIFO Extra Eviction Tests ---
+[PASS] PUT should not evict while the cache has free space
+[PASS] Evictions should follow insertion order
+[PASS] Entries should be listed from oldest to newest
+[PASS] Eviction counter should count both evictions
+
+--- FIFO Update and Victim Tests ---
+[PASS] Updating a key should not make it newer in FIFO
+[PASS] The updated key should still be the first one evicted
+
+--- FIFO Remove and Reinsert Tests ---
+[PASS] A reinserted key should become the newest entry
+[PASS] The next eviction should remove the oldest remaining key
+
+--- FIFO Capacity One Tests ---
+[PASS] A cache of capacity 1 should evict its only entry
+[PASS] Only the newest key should remain
+[PASS] GET should miss the evicted key and hit the new one
+
+--- FIFO Miss Tests ---
+[PASS] A missing key should leave the cache unchanged
+[PASS] A miss should only count as a miss
+
 ================================
            TEST SUMMARY
 ================================
-Passed: 35
+Passed: 48
 Failed: 0
 
 All FIFO tests passed!
 <end of output>
-Test time =  10.15 sec
+Test time =   0.23 sec
 ----------------------------------------------------------
 Test Passed.
-"FIFO_Tests" end time: Dec 14 18:17 Iran Standard Time
-"FIFO_Tests" time elapsed: 00:00:10
+"FIFO_Tests" end time: Dec 15 01:22 Pacific Standard Time
+"FIFO_Tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-2/4 Testing: LRU_Tests
-2/4 Test: LRU_Tests
-Command: "E:/Data structure/adaptive_cache_engine/build/lru_tests.exe"
-Directory: E:/Data structure/adaptive_cache_engine/build
-"LRU_Tests" start time: Dec 14 18:17 Iran Standard Time
+2/5 Testing: LRU_Tests
+2/5 Test: LRU_Tests
+Command: "C:/Users/Meta/Desktop/adaptive_cache_engine/projects/adaptive_cache_engine/build/lru_tests.exe"
+Directory: C:/Users/Meta/Desktop/adaptive_cache_engine/projects/adaptive_cache_engine/build
+"LRU_Tests" start time: Dec 15 01:22 Pacific Standard Time
 Output:
 ----------------------------------------------------------
 ================================
@@ -143,26 +166,47 @@ Output:
 [PASS] GET count should equal hits plus misses
 [PASS] Hit rate should be approximately 66.67 percent
 
+--- LRU Miss Tests ---
+[PASS] A failed GET should not change the usage order
+[PASS] A miss and an eviction should be counted
+
+--- LRU Usage Order Tests ---
+[PASS] Entries should be listed from most to least recently used
+[PASS] The least recently used key should be evicted
+[PASS] Eviction should follow the updated usage order
+
+--- LRU Update and Victim Tests ---
+[PASS] Updating a key should protect it from eviction
+[PASS] The updated key should remain in the cache
+
+--- LRU Remove Tests ---
+[PASS] PUT after REMOVE should not evict because there is free space
+[PASS] Cache should hold the remaining and the new key
+
+--- LRU Capacity One Tests ---
+[PASS] A cache of capacity 1 should evict its only entry
+[PASS] Only the newest key should remain
+
 ================================
            TEST SUMMARY
 ================================
-Passed: 37
+Passed: 48
 Failed: 0
 
 All LRU tests passed!
 <end of output>
-Test time =   0.97 sec
+Test time =   0.12 sec
 ----------------------------------------------------------
 Test Passed.
-"LRU_Tests" end time: Dec 14 18:17 Iran Standard Time
+"LRU_Tests" end time: Dec 15 01:22 Pacific Standard Time
 "LRU_Tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-3/4 Testing: Adaptive_Tests
-3/4 Test: Adaptive_Tests
-Command: "E:/Data structure/adaptive_cache_engine/build/adaptive_tests.exe"
-Directory: E:/Data structure/adaptive_cache_engine/build
-"Adaptive_Tests" start time: Dec 14 18:17 Iran Standard Time
+3/5 Testing: Adaptive_Tests
+3/5 Test: Adaptive_Tests
+Command: "C:/Users/Meta/Desktop/adaptive_cache_engine/projects/adaptive_cache_engine/build/adaptive_tests.exe"
+Directory: C:/Users/Meta/Desktop/adaptive_cache_engine/projects/adaptive_cache_engine/build
+"Adaptive_Tests" start time: Dec 15 01:22 Pacific Standard Time
 Output:
 ----------------------------------------------------------
 ================================
@@ -208,26 +252,67 @@ Output:
 [PASS] New entries should remain in cache
 [PASS] Eviction counter should increase
 
+--- Adaptive Parameter Tests ---
+[PASS] Default window size should be 100
+[PASS] Default evaluation interval should be 25
+[PASS] Custom window size and interval should be kept
+[PASS] Window size and interval should never be below 1
+
+--- Adaptive Evaluation Timing Tests ---
+[PASS] No evaluation should happen before W GET requests
+[PASS] The first evaluation should happen after exactly W GET requests
+
+--- Adaptive Tie Tests ---
+[PASS] Equal results should keep the current policy
+
+--- Adaptive FIFO Better Tests ---
+[PASS] Adaptive should stay FIFO when FIFO has more hits
+
+--- Adaptive Switch Back Tests ---
+[PASS] First window should switch Adaptive to LRU
+[PASS] Second window should switch Adaptive back to FIFO
+[PASS] Switch counter should count both switches
+
+--- Adaptive Switch Contents Tests ---
+[PASS] Before the switch the cache should hold C and A
+[PASS] The sixth GET should trigger the switch to LRU
+[PASS] Entries should be kept after the switch
+[PASS] Statistics should continue after the switch and not be reset
+[PASS] After the switch the oldest entry should be the next victim
+
+--- Adaptive Window Content Tests ---
+[PASS] PUT and REMOVE should not count as GET requests
+[PASS] The window should contain only the six GET keys
+
+--- Adaptive Shadow Cache Tests ---
+[PASS] Only real GET requests should appear in the statistics
+[PASS] Shadow cache results should not change hits or misses
+[PASS] Shadow caches should not add entries to the main cache
+
+--- Adaptive Shadow Reset Tests ---
+[PASS] First window should keep FIFO because FIFO has more hits
+[PASS] Shadow caches should start empty in every evaluation
+
 ================================
            TEST SUMMARY
 ================================
-Passed: 25
+Passed: 48
 Failed: 0
 
 All Adaptive tests passed!
 <end of output>
-Test time =   8.97 sec
+Test time =   0.05 sec
 ----------------------------------------------------------
 Test Passed.
-"Adaptive_Tests" end time: Dec 14 18:17 Iran Standard Time
-"Adaptive_Tests" time elapsed: 00:00:08
+"Adaptive_Tests" end time: Dec 15 01:22 Pacific Standard Time
+"Adaptive_Tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-4/4 Testing: Workload_Tests
-4/4 Test: Workload_Tests
-Command: "E:/Data structure/adaptive_cache_engine/build/workload_tests.exe"
-Directory: E:/Data structure/adaptive_cache_engine/build
-"Workload_Tests" start time: Dec 14 18:17 Iran Standard Time
+4/5 Testing: Workload_Tests
+4/5 Test: Workload_Tests
+Command: "C:/Users/Meta/Desktop/adaptive_cache_engine/projects/adaptive_cache_engine/build/workload_tests.exe"
+Directory: C:/Users/Meta/Desktop/adaptive_cache_engine/projects/adaptive_cache_engine/build
+"Workload_Tests" start time: Dec 15 01:22 Pacific Standard Time
 Output:
 ----------------------------------------------------------
 ================================
@@ -249,16 +334,151 @@ Output:
 [PASS] Should recognize random workload
 [PASS] Should reject unknown workload
 
+--- Sequential Scan Content Tests ---
+[PASS] Sequential scan should contain only GET requests
+[PASS] Sequential scan should request every key only once
+[PASS] Sequential scan should have more requests than the capacity
+
+--- Repeated Hot Set Content Tests ---
+[PASS] Hot set should have the requested length
+[PASS] Hot set should contain only GET requests
+[PASS] Hot set should repeatedly use a small set of keys
+[PASS] Hot set keys should be requested more than once
+
+--- Changing Hot Set Content Tests ---
+[PASS] Changing hot set should have the requested length
+[PASS] Changing hot set should contain only GET requests
+[PASS] The two halves should use two different sets of keys
+
+--- Random Workload Content Tests ---
+[PASS] Random workload should have the requested length
+[PASS] Random workload should contain GET, PUT and REMOVE requests
+[PASS] Every PUT request should have a value
+
+--- Seed Tests ---
+[PASS] The same seed should generate the same hot set workload
+[PASS] A different seed should generate a different workload
+[PASS] The same seed should generate the same changing hot set workload
+
+--- Load Requests File Tests ---
+[PASS] A valid file should be loaded and blank lines ignored
+[PASS] PUT lines should keep the full value
+[PASS] GET and REMOVE lines should be read in order
+[PASS] An invalid line should fail and report its line number
+[PASS] A PUT line without a value should fail
+[PASS] A file without requests should fail
+[PASS] A missing file should fail
+
 ================================
-Passed: 11
+Passed: 34
 Failed: 0
 ================================
 <end of output>
-Test time =   2.62 sec
+Test time =   0.37 sec
 ----------------------------------------------------------
 Test Passed.
-"Workload_Tests" end time: Dec 14 18:17 Iran Standard Time
-"Workload_Tests" time elapsed: 00:00:02
+"Workload_Tests" end time: Dec 15 01:22 Pacific Standard Time
+"Workload_Tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 14 18:17 Iran Standard Time
+5/5 Testing: DataStructures_Tests
+5/5 Test: DataStructures_Tests
+Command: "C:/Users/Meta/Desktop/adaptive_cache_engine/projects/adaptive_cache_engine/build/datastructures_tests.exe"
+Directory: C:/Users/Meta/Desktop/adaptive_cache_engine/projects/adaptive_cache_engine/build
+"DataStructures_Tests" start time: Dec 15 01:22 Pacific Standard Time
+Output:
+----------------------------------------------------------
+================================
+   DATA STRUCTURE AUTOMATED TESTS
+================================
+
+--- HashTable Basic Tests ---
+[PASS] New hash table should be empty
+[PASS] Missing key should return nullptr
+[PASS] Insert should increase size
+[PASS] Find should return the stored node for A
+[PASS] Find should return the stored node for B
+[PASS] Inserting an existing key should not increase size
+[PASS] Inserting an existing key should replace its node
+[PASS] Remove should succeed for an existing key
+[PASS] Removed key should not be found
+[PASS] Remove should decrease size
+[PASS] Remove should fail for a missing key
+[PASS] Other keys should stay after a remove
+
+--- HashTable Collision Tests ---
+[PASS] All colliding keys should be stored
+[PASS] All colliding keys should be found
+[PASS] Removing a key from the middle of a chain should work
+[PASS] Middle key should be gone
+[PASS] Other chained keys should stay reachable
+[PASS] Removing the first node of a chain should work
+[PASS] Removing the last node of a chain should work
+[PASS] Size should match after chain removals
+[PASS] Remaining chained keys should be found
+
+--- HashTable CLEAR and Size Tests ---
+[PASS] Clear should empty the table
+[PASS] Cleared keys should not be found
+[PASS] Table should be usable after clear
+[PASS] Table created with size 0 should still work
+
+--- HashTable Many Keys Tests ---
+[PASS] Table should hold 1000 keys
+[PASS] All 1000 keys should be found
+[PASS] Only the odd keys should remain after removing the even ones
+
+--- DoublyLinkedList Basic Tests ---
+[PASS] New list should be empty
+[PASS] Front and back of an empty list should be nullptr
+[PASS] Entries of an empty list should be empty
+[PASS] Size should be 3 after three pushes
+[PASS] Entries should be in list order A, B, C
+[PASS] Front should be A
+[PASS] Back should be C
+[PASS] Front and back should be the same node in a one-element list
+
+--- DoublyLinkedList moveToFront Tests ---
+[PASS] Moving the middle node should put it first
+[PASS] Moving the last node should put it first
+[PASS] Back should update after moving the last node
+[PASS] Moving the first node should change nothing
+[PASS] Moving nullptr should change nothing
+
+--- DoublyLinkedList remove Tests ---
+[PASS] Removing a middle node should work
+[PASS] Removing the first node should update front
+[PASS] Removing the last node should update back
+[PASS] Removing nullptr should change nothing
+[PASS] Removing every node should leave an empty list
+[PASS] List should be usable after becoming empty
+
+--- DoublyLinkedList clear Tests ---
+[PASS] Clear should empty the list
+[PASS] List should be usable after clear
+
+--- RingBuffer Tests ---
+[PASS] New ring buffer should be empty with capacity 3
+[PASS] Snapshot of an empty buffer should be empty
+[PASS] Snapshot should keep insertion order before the buffer is full
+[PASS] Size should not exceed capacity
+[PASS] Full buffer should overwrite the oldest value
+[PASS] Snapshot should stay oldest to newest after many wrap-arounds
+[PASS] Clear should empty the buffer
+[PASS] Buffer should be usable after clear
+[PASS] Buffer of capacity 1 should keep only the newest value
+[PASS] Buffer of capacity 0 should stay empty
+
+================================
+Passed: 59
+Failed: 0
+================================
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"DataStructures_Tests" end time: Dec 15 01:22 Pacific Standard Time
+"DataStructures_Tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 15 01:22 Pacific Standard Time
