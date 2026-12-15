@@ -1,6 +1,0 @@
-FIFO_Tests 1 0.229837
-LRU_Tests 1 0.119981
-Adaptive_Tests 1 0.0491107
-Workload_Tests 1 0.367527
-DataStructures_Tests 1 0.0645314
----

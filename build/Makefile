@@ -47,19 +47,19 @@ cmake_force:
 SHELL = cmd.exe
 
 # The CMake executable.
-CMAKE_COMMAND = C:\Users\Meta\scoop\apps\cmake\current\bin\cmake.exe
+CMAKE_COMMAND = "C:\Users\Riz Pardazandeh\scoop\apps\cmake\current\bin\cmake.exe"
 
 # The command to remove a file.
-RM = C:\Users\Meta\scoop\apps\cmake\current\bin\cmake.exe -E rm -f
+RM = "C:\Users\Riz Pardazandeh\scoop\apps\cmake\current\bin\cmake.exe" -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = C:\Users\Meta\Desktop\adaptive_cache_engine\projects\adaptive_cache_engine
+CMAKE_SOURCE_DIR = "C:\Users\Riz Pardazandeh\Documents\DataProject\adaptive_cache_engine"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = C:\Users\Meta\Desktop\adaptive_cache_engine\projects\adaptive_cache_engine\build
+CMAKE_BINARY_DIR = "C:\Users\Riz Pardazandeh\Documents\DataProject\adaptive_cache_engine\build"
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -67,7 +67,7 @@ CMAKE_BINARY_DIR = C:\Users\Meta\Desktop\adaptive_cache_engine\projects\adaptive
 # Special rule for the target test
 test:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running tests..."
-	C:\Users\Meta\scoop\apps\cmake\current\bin\ctest.exe $(ARGS)
+	"C:\Users\Riz Pardazandeh\scoop\apps\cmake\current\bin\ctest.exe" $(ARGS)
 .PHONY : test
 
 # Special rule for the target test
@@ -77,7 +77,7 @@ test/fast: test
 # Special rule for the target edit_cache
 edit_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
-	C:\Users\Meta\scoop\apps\cmake\current\bin\cmake-gui.exe -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	"C:\Users\Riz Pardazandeh\scoop\apps\cmake\current\bin\cmake-gui.exe" -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
 .PHONY : edit_cache
 
 # Special rule for the target edit_cache
@@ -87,7 +87,7 @@ edit_cache/fast: edit_cache
 # Special rule for the target rebuild_cache
 rebuild_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake to regenerate build system..."
-	C:\Users\Meta\scoop\apps\cmake\current\bin\cmake.exe --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	"C:\Users\Riz Pardazandeh\scoop\apps\cmake\current\bin\cmake.exe" --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
 .PHONY : rebuild_cache
 
 # Special rule for the target rebuild_cache
@@ -96,9 +96,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\Meta\Desktop\adaptive_cache_engine\projects\adaptive_cache_engine\build\CMakeFiles C:\Users\Meta\Desktop\adaptive_cache_engine\projects\adaptive_cache_engine\build\\CMakeFiles\progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Riz Pardazandeh\Documents\DataProject\adaptive_cache_engine\build\CMakeFiles" "C:\Users\Riz Pardazandeh\Documents\DataProject\adaptive_cache_engine\build\\CMakeFiles\progress.marks"
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\Meta\Desktop\adaptive_cache_engine\projects\adaptive_cache_engine\build\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Riz Pardazandeh\Documents\DataProject\adaptive_cache_engine\build\CMakeFiles" 0
 .PHONY : all
 
 # The main clean target
