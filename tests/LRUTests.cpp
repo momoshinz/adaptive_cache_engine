@@ -269,6 +269,115 @@ void testStatistics()
           "Hit rate should be approximately 66.67 percent");
 }
 
+
+void testLRUFailedGetKeepsOrder()
+{
+    std::cout << "\n--- LRU Miss Tests ---\n";
+
+    LRU cache(2);
+
+    cache.put("A", "Apple");
+    cache.put("B", "Banana");
+
+    cache.get("X");
+
+    std::optional<std::string> evicted = cache.put("C", "Cherry");
+
+    check(evicted.has_value() && *evicted == "Apple",
+          "A failed GET should not change the usage order");
+
+    check(cache.stats().misses == 1 && cache.stats().evictions == 1,
+          "A miss and an eviction should be counted");
+}
+
+void testLRUUsageChain()
+{
+    std::cout << "\n--- LRU Usage Order Tests ---\n";
+
+    LRU cache(3);
+
+    cache.put("A", "Apple");
+    cache.put("B", "Banana");
+    cache.put("C", "Cherry");
+
+    cache.get("A");
+    cache.get("B");
+
+    Entries currentEntries = cache.entries();
+
+    check(currentEntries.size() == 3 &&
+              currentEntries[0].first == "B" &&
+              currentEntries[1].first == "A" &&
+              currentEntries[2].first == "C",
+          "Entries should be listed from most to least recently used");
+
+    std::optional<std::string> evicted = cache.put("D", "Date");
+
+    check(evicted.has_value() && *evicted == "Cherry",
+          "The least recently used key should be evicted");
+
+    cache.get("A");
+    evicted = cache.put("E", "Elder");
+
+    check(evicted.has_value() && *evicted == "Banana",
+          "Eviction should follow the updated usage order");
+}
+
+void testLRUUpdateChangesVictim()
+{
+    std::cout << "\n--- LRU Update and Victim Tests ---\n";
+
+    LRU cache(2);
+
+    cache.put("A", "Apple");
+    cache.put("B", "Banana");
+    cache.put("A", "Avocado");
+
+    std::optional<std::string> evicted = cache.put("C", "Cherry");
+
+    check(evicted.has_value() && *evicted == "Banana",
+          "Updating a key should protect it from eviction");
+
+    check(cache.contains("A") && cache.contains("C") && !cache.contains("B"),
+          "The updated key should remain in the cache");
+}
+
+void testLRURemoveThenFill()
+{
+    std::cout << "\n--- LRU Remove Tests ---\n";
+
+    LRU cache(2);
+
+    cache.put("A", "Apple");
+    cache.put("B", "Banana");
+
+    cache.remove("A");
+
+    check(!cache.put("C", "Cherry").has_value(),
+          "PUT after REMOVE should not evict because there is free space");
+
+    check(cache.size() == 2 && cache.contains("B") && cache.contains("C"),
+          "Cache should hold the remaining and the new key");
+}
+
+void testLRUCapacityOne()
+{
+    std::cout << "\n--- LRU Capacity One Tests ---\n";
+
+    LRU cache(1);
+
+    cache.put("A", "Apple");
+
+    std::optional<std::string> evicted = cache.put("B", "Banana");
+
+    check(evicted.has_value() && *evicted == "Apple",
+          "A cache of capacity 1 should evict its only entry");
+
+    check(!cache.get("A").has_value() && cache.get("B").has_value() &&
+              cache.size() == 1,
+          "Only the newest key should remain");
+}
+
 int main()
 {
     std::cout << "================================\n";
@@ -284,6 +393,11 @@ int main()
     testClear();
     testZeroCapacity();
     testStatistics();
+    testLRUFailedGetKeepsOrder();
+    testLRUUsageChain();
+    testLRUUpdateChangesVictim();
+    testLRURemoveThenFill();
+    testLRUCapacityOne();
 
     std::cout << "\n================================\n";
     std::cout << "           TEST SUMMARY\n";

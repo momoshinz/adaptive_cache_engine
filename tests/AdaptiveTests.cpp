@@ -176,6 +176,198 @@ void testEviction()
             "Eviction counter should increase");
 }
 
+
+void access(Adaptive &cache, const std::string &key)
+{
+      if (!cache.get(key).has_value())
+      {
+            cache.put(key, key);
+      }
+}
+
+void accessAll(Adaptive &cache, const std::string &keys)
+{
+      for (char key : keys)
+      {
+            access(cache, std::string(1, key));
+      }
+}
+
+void testDefaultParameters()
+{
+      std::cout << "\n--- Adaptive Parameter Tests ---\n";
+
+      Adaptive defaults(8);
+
+      check(defaults.windowSize() == 100,
+            "Default window size should be 100");
+
+      check(defaults.evaluateEvery() == 25,
+            "Default evaluation interval should be 25");
+
+      Adaptive custom(8, 30, 10);
+
+      check(custom.windowSize() == 30 && custom.evaluateEvery() == 10,
+            "Custom window size and interval should be kept");
+
+      Adaptive minimum(3, 0, 0);
+
+      check(minimum.windowSize() == 1 && minimum.evaluateEvery() == 1,
+            "Window size and interval should never be below 1");
+}
+
+void testNoEvaluationBeforeWindowIsFull()
+{
+      std::cout << "\n--- Adaptive Evaluation Timing Tests ---\n";
+
+      Adaptive cache(2, 6, 2);
+
+      accessAll(cache, "ABACA");
+
+      check(cache.currentPolicy() == Policy::FIFO && cache.switchCount() == 0,
+            "No evaluation should happen before W GET requests");
+
+      accessAll(cache, "D");
+
+      check(cache.currentPolicy() == Policy::LRU && cache.switchCount() == 1,
+            "The first evaluation should happen after exactly W GET requests");
+}
+
+void testTieKeepsCurrentPolicy()
+{
+      std::cout << "\n--- Adaptive Tie Tests ---\n";
+
+      Adaptive cache(3, 4, 2);
+
+      accessAll(cache, "ABCD");
+
+      check(cache.currentPolicy() == Policy::FIFO && cache.switchCount() == 0,
+            "Equal results should keep the current policy");
+}
+
+void testFifoBetterKeepsFifo()
+{
+      std::cout << "\n--- Adaptive FIFO Better Tests ---\n";
+
+      Adaptive cache(3, 6, 6);
+
+      accessAll(cache, "ABACDB");
+
+      check(cache.currentPolicy() == Policy::FIFO && cache.switchCount() == 0,
+            "Adaptive should stay FIFO when FIFO has more hits");
+}
+
+void testSwitchBackToFifo()
+{
+      std::cout << "\n--- Adaptive Switch Back Tests ---\n";
+
+      Adaptive cache(2, 6, 6);
+
+      accessAll(cache, "ABACAD");
+
+      check(cache.currentPolicy() == Policy::LRU,
+            "First window should switch Adaptive to LRU");
+
+      accessAll(cache, "AABACB");
+
+      check(cache.currentPolicy() == Policy::FIFO,
+            "Second window should switch Adaptive back to FIFO");
+
+      check(cache.switchCount() == 2,
+            "Switch counter should count both switches");
+}
+
+void testSwitchKeepsContentsAndStats()
+{
+      std::cout << "\n--- Adaptive Switch Contents Tests ---\n";
+
+      Adaptive cache(2, 6, 6);
+
+      accessAll(cache, "ABACA");
+
+      check(cache.contains("C") && cache.contains("A") && cache.size() == 2,
+            "Before the switch the cache should hold C and A");
+
+      Stats before = cache.stats();
+
+      cache.get("D");
+
+      check(cache.currentPolicy() == Policy::LRU,
+            "The sixth GET should trigger the switch to LRU");
+
+      check(cache.contains("C") && cache.contains("A") && cache.size() == 2,
+            "Entries should be kept after the switch");
+
+      check(cache.stats().hits == before.hits &&
+                  cache.stats().misses == before.misses + 1 &&
+                  cache.stats().evictions == before.evictions,
+            "Statistics should continue after the switch and not be reset");
+
+      cache.put("D", "D");
+
+      check(!cache.contains("C") && cache.contains("A") && cache.contains("D"),
+            "After the switch the oldest entry should be the next victim");
+}
+
+void testPutAndRemoveAreNotRecorded()
+{
+      std::cout << "\n--- Adaptive Window Content Tests ---\n";
+
+      Adaptive cache(2, 6, 6);
+
+      for (const std::string key : {"A", "B", "A", "C", "A"})
+      {
+            cache.get(key);
+
+            cache.put("X1", "1");
+            cache.put("X2", "2");
+            cache.remove("X1");
+      }
+
+      check(cache.switchCount() == 0 && cache.stats().gets() == 5,
+            "PUT and REMOVE should not count as GET requests");
+
+      cache.get("D");
+
+      check(cache.stats().gets() == 6 && cache.currentPolicy() == Policy::LRU,
+            "The window should contain only the six GET keys");
+}
+
+void testShadowStatsAreSeparate()
+{
+      std::cout << "\n--- Adaptive Shadow Cache Tests ---\n";
+
+      Adaptive cache(2, 12, 4);
+
+      accessAll(cache, "ABACADAEAFAG");
+
+      check(cache.stats().gets() == 12,
+            "Only real GET requests should appear in the statistics");
+
+      check(cache.stats().hits + cache.stats().misses == 12,
+            "Shadow cache results should not change hits or misses");
+
+      check(cache.size() <= 2,
+            "Shadow caches should not add entries to the main cache");
+}
+
+void testShadowsResetBetweenEvaluations()
+{
+      std::cout << "\n--- Adaptive Shadow Reset Tests ---\n";
+
+      Adaptive cache(2, 6, 6);
+
+      accessAll(cache, "AABACB");
+
+      check(cache.currentPolicy() == Policy::FIFO && cache.switchCount() == 0,
+            "First window should keep FIFO because FIFO has more hits");
+
+      accessAll(cache, "ABACAD");
+
+      check(cache.currentPolicy() == Policy::LRU && cache.switchCount() == 1,
+            "Shadow caches should start empty in every evaluation");
+}
+
 int main()
 {
       std::cout << "================================\n";
@@ -189,6 +381,15 @@ int main()
       testClear();
       testPolicySwitching();
       testEviction();
+      testDefaultParameters();
+      testNoEvaluationBeforeWindowIsFull();
+      testTieKeepsCurrentPolicy();
+      testFifoBetterKeepsFifo();
+      testSwitchBackToFifo();
+      testSwitchKeepsContentsAndStats();
+      testPutAndRemoveAreNotRecorded();
+      testShadowStatsAreSeparate();
+      testShadowsResetBetweenEvaluations();
 
       std::cout << "\n================================\n";
       std::cout << "           TEST SUMMARY\n";
