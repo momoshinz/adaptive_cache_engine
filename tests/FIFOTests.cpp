@@ -242,6 +242,126 @@ void testStatistics()
           "Hit rate should be approximately 66.67 percent");
 }
 
+
+void testFIFOExtraEviction()
+{
+    std::cout << "\n--- FIFO Extra Eviction Tests ---\n";
+
+    FIFO cache(3);
+
+    check(!cache.put("A", "Apple").has_value() &&
+              !cache.put("B", "Banana").has_value() &&
+              !cache.put("C", "Cherry").has_value(),
+          "PUT should not evict while the cache has free space");
+
+    std::optional<std::string> first = cache.put("D", "Date");
+    std::optional<std::string> second = cache.put("E", "Elder");
+
+    check(first.has_value() && *first == "Apple" &&
+              second.has_value() && *second == "Banana",
+          "Evictions should follow insertion order");
+
+    Entries currentEntries = cache.entries();
+
+    check(currentEntries.size() == 3 &&
+              currentEntries[0].first == "C" &&
+              currentEntries[1].first == "D" &&
+              currentEntries[2].first == "E",
+          "Entries should be listed from oldest to newest");
+
+    check(cache.stats().evictions == 2,
+          "Eviction counter should count both evictions");
+}
+
+void testFIFOUpdateKeepsVictim()
+{
+    std::cout << "\n--- FIFO Update and Victim Tests ---\n";
+
+    FIFO cache(2);
+
+    cache.put("A", "Apple");
+    cache.put("B", "Banana");
+    cache.put("A", "Avocado");
+
+    std::optional<std::string> evicted = cache.put("C", "Cherry");
+
+    check(evicted.has_value() && *evicted == "Avocado",
+          "Updating a key should not make it newer in FIFO");
+
+    check(!cache.contains("A") && cache.contains("B") && cache.contains("C"),
+          "The updated key should still be the first one evicted");
+}
+
+void testFIFOReinsertAfterRemove()
+{
+    std::cout << "\n--- FIFO Remove and Reinsert Tests ---\n";
+
+    FIFO cache(3);
+
+    cache.put("A", "Apple");
+    cache.put("B", "Banana");
+    cache.put("C", "Cherry");
+
+    cache.remove("A");
+    cache.put("A", "Apple");
+
+    Entries currentEntries = cache.entries();
+
+    check(currentEntries.size() == 3 &&
+              currentEntries[0].first == "B" &&
+              currentEntries[1].first == "C" &&
+              currentEntries[2].first == "A",
+          "A reinserted key should become the newest entry");
+
+    std::optional<std::string> evicted = cache.put("D", "Date");
+
+    check(evicted.has_value() && *evicted == "Banana",
+          "The next eviction should remove the oldest remaining key");
+}
+
+void testFIFOCapacityOne()
+{
+    std::cout << "\n--- FIFO Capacity One Tests ---\n";
+
+    FIFO cache(1);
+
+    cache.put("A", "Apple");
+
+    std::optional<std::string> evicted = cache.put("B", "Banana");
+
+    check(evicted.has_value() && *evicted == "Apple",
+          "A cache of capacity 1 should evict its only entry");
+
+    check(!cache.contains("A") && cache.contains("B") && cache.size() == 1,
+          "Only the newest key should remain");
+
+    check(!cache.get("A").has_value() && cache.get("B").has_value(),
+          "GET should miss the evicted key and hit the new one");
+}
+
+void testFIFOMissDoesNotChangeCache()
+{
+    std::cout << "\n--- FIFO Miss Tests ---\n";
+
+    FIFO cache(2);
+
+    cache.put("A", "Apple");
+    cache.put("B", "Banana");
+
+    cache.get("X");
+    cache.remove("X");
+
+    Entries currentEntries = cache.entries();
+
+    check(cache.size() == 2 &&
+              currentEntries[0].first == "A" &&
+              currentEntries[1].first == "B",
+          "A missing key should leave the cache unchanged");
+
+    check(cache.stats().misses == 1 && cache.stats().evictions == 0,
+          "A miss should only count as a miss");
+}
+
 int main()
 {
     std::cout << "================================\n";
@@ -256,6 +376,11 @@ int main()
     testClear();
     testZeroCapacity();
     testStatistics();
+    testFIFOExtraEviction();
+    testFIFOUpdateKeepsVictim();
+    testFIFOReinsertAfterRemove();
+    testFIFOCapacityOne();
+    testFIFOMissDoesNotChangeCache();
 
     std::cout << "\n================================\n";
     std::cout << "           TEST SUMMARY\n";
