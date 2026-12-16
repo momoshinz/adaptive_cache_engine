@@ -16,24 +16,19 @@ std::optional<std::string> LRU::get(const std::string &key)
     }
 
     ++statistics.hits;
-
     cacheList.moveToFront(node);
-
     return node->getValue();
 }
 
-std::optional<std::string> LRU::put(
-    const std::string &key,
-    const std::string &value)
+std::optional<std::string> LRU::put(const std::string &key,
+                                    const std::string &value)
 {
     Node *existingNode = hashTable.find(key);
 
     if (existingNode != nullptr)
     {
         existingNode->setValue(value);
-
         cacheList.moveToFront(existingNode);
-
         return std::nullopt;
     }
 
@@ -51,11 +46,8 @@ std::optional<std::string> LRU::put(
         if (oldestNode != nullptr)
         {
             evictedValue = oldestNode->getValue();
-
             std::string oldestKey = oldestNode->getKey();
-
             hashTable.remove(oldestKey);
-
             cacheList.remove(oldestNode);
 
             ++statistics.evictions;
@@ -79,7 +71,6 @@ bool LRU::remove(const std::string &key)
     }
 
     hashTable.remove(key);
-
     cacheList.remove(node);
 
     return true;
@@ -103,9 +94,7 @@ std::size_t LRU::size() const
 void LRU::clear()
 {
     cacheList.clear();
-
     hashTable.clear();
-
     statistics = Stats{};
 }
 

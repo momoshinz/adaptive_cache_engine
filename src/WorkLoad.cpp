@@ -8,59 +8,56 @@
 
 namespace
 {
-std::string toLower(std::string s)
-{
-    std::transform(s.begin(), s.end(), s.begin(),
-                   [](unsigned char c)
-                   { return std::tolower(c); });
-    return s;
-}
-
-std::string toUpper(std::string s)
-{
-    std::transform(s.begin(), s.end(), s.begin(),
-                   [](unsigned char c)
-                   { return std::toupper(c); });
-    return s;
-}
-
-void appendHotRequests(std::mt19937 &rng,
-                       const std::string &prefix,
-                       std::size_t hotSize,
-                       bool skewed,
-                       std::size_t count,
-                       std::vector<Request> &out)
-{
-    std::vector<double> weights(hotSize, 1.0);
-
-    if (skewed)
+    std::string toLower(std::string s)
     {
-        for (std::size_t i = 0; i < std::min<std::size_t>(2, hotSize); ++i)
+        std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c)
+                       { return std::tolower(c); });
+        return s;
+    }
+
+    std::string toUpper(std::string s)
+    {
+        std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c)
+                       { return std::toupper(c); });
+        return s;
+    }
+
+    void appendHotRequests(std::mt19937 &rng,
+                           const std::string &prefix,
+                           std::size_t hotSize,
+                           bool skewed,
+                           std::size_t count,
+                           std::vector<Request> &out)
+    {
+        std::vector<double> weights(hotSize, 1.0);
+
+        if (skewed)
         {
-            weights[i] = 4.0;
+            for (std::size_t i = 0; i < std::min<std::size_t>(2, hotSize); ++i)
+            {
+                weights[i] = 4.0;
+            }
+        }
+
+        std::discrete_distribution<std::size_t> dist(weights.begin(),
+                                                     weights.end());
+
+        for (std::size_t i = 0; i < count; ++i)
+        {
+            out.push_back({RequestType::Get,
+                           prefix + std::to_string(dist(rng)), ""});
         }
     }
 
-    std::discrete_distribution<std::size_t> dist(weights.begin(),
-                                                 weights.end());
-
-    for (std::size_t i = 0; i < count; ++i)
+    std::string letterKey(std::size_t i)
     {
-        out.push_back({RequestType::Get,
-                       prefix + std::to_string(dist(rng)),
-                       ""});
-    }
-}
+        if (i < 26)
+        {
+            return std::string(1, static_cast<char>('A' + i));
+        }
 
-std::string letterKey(std::size_t i)
-{
-    if (i < 26)
-    {
-        return std::string(1, static_cast<char>('A' + i));
+        return "K" + std::to_string(i);
     }
-
-    return "K" + std::to_string(i);
-}
 }
 
 const char *workloadName(WorkloadType t)
@@ -182,15 +179,14 @@ std::vector<Request> generateWorkload(WorkloadType t,
     return out;
 }
 
-bool loadRequestsFile(const std::string &path,
-                      std::vector<Request> &out,
+bool loadRequestsFile(const std::string &path, std::vector<Request> &out,
                       std::string &error)
 {
     std::ifstream file(path);
 
     if (!file)
     {
-        error = "cannot open file '" + path + "'";
+        error = "[!]cannot open file '" + path + "'.";
         return false;
     }
 
@@ -242,15 +238,14 @@ bool loadRequestsFile(const std::string &path,
         }
         else
         {
-            error = "line " + std::to_string(lineNumber) +
-                    ": invalid request";
+            error = "line " + std::to_string(lineNumber) + ": invalid request";
             return false;
         }
     }
 
     if (loaded.empty())
     {
-        error = "file has no requests";
+        error = "[!]file has no requests.";
         return false;
     }
 
