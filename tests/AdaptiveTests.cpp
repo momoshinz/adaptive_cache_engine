@@ -194,12 +194,12 @@ void testNoEvaluationBeforeWindowIsFull()
       accessAll(cache, "ABACA");
 
       check(cache.currentPolicy() == Policy::FIFO && cache.switchCount() == 0,
-            "No evaluation should happen before W GET requests");
+            "No evaluation should happen before window GET requests");
 
       accessAll(cache, "D");
 
       check(cache.currentPolicy() == Policy::LRU && cache.switchCount() == 1,
-            "The first evaluation should happen after exactly W GET requests");
+            "The first evaluation should happen after exactly window GET requests");
 }
 
 void testTieKeepsCurrentPolicy()
