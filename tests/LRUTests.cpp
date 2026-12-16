@@ -22,61 +22,50 @@ void check(bool condition, const std::string &testName)
 
 void testInitialState()
 {
-    std::cout << "\n--- Initial State Tests ---\n";
+    std::cout << "\n===* Initial State Tests *===\n";
 
     LRU cache(3);
 
-    check(cache.size() == 0,
-          "New cache should be empty");
+    check(cache.size() == 0, "New cache should be empty");
 
-    check(cache.capacity() == 3,
-          "Cache capacity should be 3");
+    check(cache.capacity() == 3, "Cache capacity should be 3");
 
-    check(cache.policy() == Policy::LRU,
-          "Policy should be LRU");
+    check(cache.policy() == Policy::LRU, "Policy should be LRU");
 
-    check(cache.entries().empty(),
-          "New cache should have no entries");
+    check(cache.entries().empty(), "New cache should have no entries");
 }
 
 void testPutAndGet()
 {
-    std::cout << "\n--- PUT and GET Tests ---\n";
+    std::cout << "\n===* PUT and GET Tests *===\n";
 
     LRU cache(3);
 
     cache.put("A", "Apple");
     cache.put("B", "Banana");
 
-    check(cache.size() == 2,
-          "PUT should increase cache size");
+    check(cache.size() == 2, "PUT should increase cache size");
 
     std::optional<std::string> result = cache.get("A");
 
-    check(result.has_value() && *result == "Apple",
-          "GET should return the correct value");
+    check(result.has_value() && *result == "Apple", "GET should return the correct value");
 
-    check(cache.contains("A"),
-          "Contains should find an existing key");
+    check(cache.contains("A"), "Contains should find an existing key");
 
-    check(!cache.contains("X"),
-          "Contains should reject a missing key");
+    check(!cache.contains("X"), "Contains should reject a missing key");
 
-    check(cache.stats().hits == 1,
-          "Successful GET should increase hits");
+    check(cache.stats().hits == 1, "Successful GET should increase hits");
 
     std::optional<std::string> missing = cache.get("X");
 
-    check(!missing.has_value(),
-          "GET should return nullopt for a missing key");
+    check(!missing.has_value(), "GET should return nullopt for a missing key");
 
-    check(cache.stats().misses == 1,
-          "Failed GET should increase misses");
+    check(cache.stats().misses == 1, "Failed GET should increase misses");
 }
 
 void testUpdateExistingKey()
 {
-    std::cout << "\n--- Update Existing Key Tests ---\n";
+    std::cout << "\n===* Update Existing Key Tests *===\n";
 
     LRU cache(3);
 
@@ -84,32 +73,26 @@ void testUpdateExistingKey()
     cache.put("B", "Banana");
     cache.put("C", "Cherry");
 
-    std::optional<std::string> evicted =
-        cache.put("A", "Avocado");
+    std::optional<std::string> evicted = cache.put("A", "Avocado");
 
-    check(!evicted.has_value(),
-          "Updating an existing key should not evict");
+    check(!evicted.has_value(), "Updating an existing key should not evict");
 
-    check(cache.size() == 3,
-          "Updating should not change cache size");
+    check(cache.size() == 3, "Updating should not change cache size");
 
     std::optional<std::string> result = cache.get("A");
 
-    check(result.has_value() && *result == "Avocado",
-          "Updated value should be stored");
+    check(result.has_value() && *result == "Avocado", "Updated value should be stored");
 
     Entries currentEntries = cache.entries();
 
-    check(currentEntries.size() == 3 &&
-              currentEntries[0].first == "A" &&
-              currentEntries[1].first == "C" &&
-              currentEntries[2].first == "B",
-          "Updating should move the key to the MRU position");
+    check(currentEntries.size() == 3 && currentEntries[0].first == "A" &&
+            currentEntries[1].first == "C" && currentEntries[2].first == "B",
+            "Updating should move the key to the MRU position");
 }
 
 void testLRUGetOrder()
 {
-    std::cout << "\n--- LRU GET Order Tests ---\n";
+    std::cout << "\n===* LRU GET Order Tests *===\n";
 
     LRU cache(3);
 
@@ -120,165 +103,133 @@ void testLRUGetOrder()
 
     Entries currentEntries = cache.entries();
 
-    check(currentEntries.size() == 3 &&
-              currentEntries[0].first == "A" &&
-              currentEntries[1].first == "C" &&
-              currentEntries[2].first == "B",
-          "Successful GET should move key to MRU position");
+    check(currentEntries.size() == 3 && currentEntries[0].first == "A" &&
+            currentEntries[1].first == "C" && currentEntries[2].first == "B",
+            "Successful GET should move key to MRU position");
 
     cache.get("X");
 
     currentEntries = cache.entries();
 
-    check(currentEntries.size() == 3 &&
-              currentEntries[0].first == "A" &&
-              currentEntries[1].first == "C" &&
-              currentEntries[2].first == "B",
-          "Failed GET should not change LRU order");
+    check(currentEntries.size() == 3 && currentEntries[0].first == "A" &&
+            currentEntries[1].first == "C" && currentEntries[2].first == "B",
+            "Failed GET should not change LRU order");
 }
 
 void testLRUEviction()
 {
-    std::cout << "\n--- LRU Eviction Tests ---\n";
+    std::cout << "\n===* LRU Eviction Tests *===\n";
 
     LRU cache(3);
 
     cache.put("A", "Apple");
     cache.put("B", "Banana");
     cache.put("C", "Cherry");
-
     cache.get("A");
 
-    std::optional<std::string> evicted =
-        cache.put("D", "Date");
+    std::optional<std::string> evicted = cache.put("D", "Date");
 
     check(evicted.has_value() && *evicted == "Banana",
           "LRU should evict the least recently used value");
 
-    check(!cache.contains("B"),
-          "Least recently used key should be removed");
+    check(!cache.contains("B"), "Least recently used key should be removed");
 
-    check(cache.contains("A") &&
-              cache.contains("C") &&
-              cache.contains("D"),
+    check(cache.contains("A") && cache.contains("C") && cache.contains("D"),
           "Other entries should remain in cache");
 
-    check(cache.size() == 3,
-          "Cache size should remain equal to capacity");
+    check(cache.size() == 3, "Cache size should remain equal to capacity");
 
-    check(cache.stats().evictions == 1,
-          "Eviction counter should increase");
+    check(cache.stats().evictions == 1, "Eviction counter should increase");
 }
 
 void testRemove()
 {
-    std::cout << "\n--- REMOVE Tests ---\n";
+    std::cout << "\n===* REMOVE Tests *===\n";
 
     LRU cache(3);
 
     cache.put("A", "Apple");
     cache.put("B", "Banana");
 
-    check(cache.remove("A"),
-          "REMOVE should succeed for an existing key");
+    check(cache.remove("A"), "REMOVE should succeed for an existing key");
 
-    check(!cache.contains("A"),
-          "Removed key should not exist");
+    check(!cache.contains("A"), "Removed key should not exist");
 
-    check(cache.size() == 1,
-          "REMOVE should decrease cache size");
+    check(cache.size() == 1, "REMOVE should decrease cache size");
 
-    check(!cache.remove("X"),
-          "REMOVE should fail for a missing key");
+    check(!cache.remove("X"), "REMOVE should fail for a missing key");
 }
 
 void testClear()
 {
-    std::cout << "\n--- CLEAR Tests ---\n";
+    std::cout << "\n===* CLEAR Tests *===\n";
 
     LRU cache(3);
 
     cache.put("A", "Apple");
     cache.put("B", "Banana");
-
     cache.get("A");
     cache.get("X");
-
     cache.clear();
 
-    check(cache.size() == 0,
-          "CLEAR should remove all entries");
+    check(cache.size() == 0, "CLEAR should remove all entries");
 
-    check(cache.entries().empty(),
-          "Entries should be empty after CLEAR");
+    check(cache.entries().empty(), "Entries should be empty after CLEAR");
 
-    check(cache.stats().hits == 0 &&
-              cache.stats().misses == 0 &&
-              cache.stats().evictions == 0,
-          "CLEAR should reset all statistics");
+    check(cache.stats().hits == 0 && cache.stats().misses == 0 &&
+             cache.stats().evictions == 0, "CLEAR should reset all statistics");
 }
 
 void testZeroCapacity()
 {
-    std::cout << "\n--- Zero Capacity Tests ---\n";
+    std::cout << "\n===* Zero Capacity Tests *===\n";
 
     LRU cache(0);
 
-    std::optional<std::string> result =
-        cache.put("A", "Apple");
+    std::optional<std::string> result = cache.put("A", "Apple");
 
-    check(!result.has_value(),
-          "Zero-capacity cache should not evict anything");
+    check(!result.has_value(), "Zero-capacity cache should not evict anything");
 
-    check(cache.size() == 0,
-          "Zero-capacity cache should remain empty");
+    check(cache.size() == 0, "Zero-capacity cache should remain empty");
 
-    check(!cache.contains("A"),
-          "Zero-capacity cache should not store entries");
+    check(!cache.contains("A"), "Zero-capacity cache should not store entries");
 
-    check(cache.capacity() == 0,
-          "Capacity should remain zero");
+    check(cache.capacity() == 0, "Capacity should remain zero");
 }
 
 void testStatistics()
 {
-    std::cout << "\n--- Statistics Tests ---\n";
+    std::cout << "\n===* Statistics Tests *===\n";
 
     LRU cache(2);
 
     cache.put("A", "Apple");
     cache.put("B", "Banana");
-
     cache.get("A");
     cache.get("X");
     cache.get("B");
 
     const Stats &stats = cache.stats();
 
-    check(stats.hits == 2,
-          "Statistics should report two hits");
+    check(stats.hits == 2, "Statistics should report two hits");
 
-    check(stats.misses == 1,
-          "Statistics should report one miss");
+    check(stats.misses == 1, "Statistics should report one miss");
 
-    check(stats.gets() == 3,
-          "GET count should equal hits plus misses");
+    check(stats.gets() == 3, "GET count should equal hits plus misses");
 
-    check(stats.hitRate() > 66.6 &&
-              stats.hitRate() < 66.7,
+    check(stats.hitRate() > 66.6 && stats.hitRate() < 66.7,
           "Hit rate should be approximately 66.67 percent");
 }
 
 
 void testLRUFailedGetKeepsOrder()
 {
-    std::cout << "\n--- LRU Miss Tests ---\n";
+    std::cout << "\n===* LRU Miss Tests *===\n";
 
     LRU cache(2);
 
     cache.put("A", "Apple");
     cache.put("B", "Banana");
-
     cache.get("X");
 
     std::optional<std::string> evicted = cache.put("C", "Cherry");
@@ -292,24 +243,21 @@ void testLRUFailedGetKeepsOrder()
 
 void testLRUUsageChain()
 {
-    std::cout << "\n--- LRU Usage Order Tests ---\n";
+    std::cout << "\n===* LRU Usage Order Tests *===\n";
 
     LRU cache(3);
 
     cache.put("A", "Apple");
     cache.put("B", "Banana");
     cache.put("C", "Cherry");
-
     cache.get("A");
     cache.get("B");
 
     Entries currentEntries = cache.entries();
 
-    check(currentEntries.size() == 3 &&
-              currentEntries[0].first == "B" &&
-              currentEntries[1].first == "A" &&
-              currentEntries[2].first == "C",
-          "Entries should be listed from most to least recently used");
+    check(currentEntries.size() == 3 && currentEntries[0].first == "B" &&
+           currentEntries[1].first == "A" && currentEntries[2].first == "C",
+           "Entries should be listed from most to least recently used");
 
     std::optional<std::string> evicted = cache.put("D", "Date");
 
@@ -325,7 +273,7 @@ void testLRUUsageChain()
 
 void testLRUUpdateChangesVictim()
 {
-    std::cout << "\n--- LRU Update and Victim Tests ---\n";
+    std::cout << "\n===* LRU Update and Victim Tests *===\n";
 
     LRU cache(2);
 
@@ -344,13 +292,12 @@ void testLRUUpdateChangesVictim()
 
 void testLRURemoveThenFill()
 {
-    std::cout << "\n--- LRU Remove Tests ---\n";
+    std::cout << "\n===* LRU Remove Tests *===\n";
 
     LRU cache(2);
 
     cache.put("A", "Apple");
     cache.put("B", "Banana");
-
     cache.remove("A");
 
     check(!cache.put("C", "Cherry").has_value(),
@@ -362,7 +309,7 @@ void testLRURemoveThenFill()
 
 void testLRUCapacityOne()
 {
-    std::cout << "\n--- LRU Capacity One Tests ---\n";
+    std::cout << "\n===* LRU Capacity One Tests *===\n";
 
     LRU cache(1);
 
@@ -373,8 +320,7 @@ void testLRUCapacityOne()
     check(evicted.has_value() && *evicted == "Apple",
           "A cache of capacity 1 should evict its only entry");
 
-    check(!cache.get("A").has_value() && cache.get("B").has_value() &&
-              cache.size() == 1,
+    check(!cache.get("A").has_value() && cache.get("B").has_value() && cache.size() == 1,
           "Only the newest key should remain");
 }
 
