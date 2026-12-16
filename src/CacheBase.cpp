@@ -12,8 +12,7 @@ double Stats::hitRate() const
         return 0.0;
     }
 
-    return 100.0 * static_cast<double>(hits) /
-           static_cast<double>(gets());
+    return 100.0 * static_cast<double>(hits) / static_cast<double>(gets());
 }
 
 Stats operator-(const Stats &a, const Stats &b)

@@ -5,42 +5,41 @@
 
 namespace
 {
-std::unique_ptr<ICache> createCache(Policy policy, std::size_t capacity)
-{
-    if (policy == Policy::LRU)
+    std::unique_ptr<ICache> createCache(Policy policy, std::size_t capacity)
     {
-        return std::make_unique<LRU>(capacity);
-    }
-
-    return std::make_unique<FIFO>(capacity);
-}
-
-Entries victimFirst(const ICache &cache)
-{
-    Entries result = cache.entries();
-
-    if (cache.policy() == Policy::LRU)
-    {
-        std::reverse(result.begin(), result.end());
-    }
-
-    return result;
-}
-
-void replayOnShadow(ICache &shadow, const std::vector<std::string> &trace)
-{
-    for (const std::string &key : trace)
-    {
-        if (!shadow.get(key).has_value())
+        if (policy == Policy::LRU)
         {
-            shadow.put(key, key);
+            return std::make_unique<LRU>(capacity);
+        }
+
+        return std::make_unique<FIFO>(capacity);
+    }
+
+    Entries victimFirst(const ICache &cache)
+    {
+        Entries result = cache.entries();
+
+        if (cache.policy() == Policy::LRU)
+        {
+            std::reverse(result.begin(), result.end());
+        }
+
+        return result;
+    }
+
+    void replayOnShadow(ICache &shadow, const std::vector<std::string> &trace)
+    {
+        for (const std::string &key : trace)
+        {
+            if (!shadow.get(key).has_value())
+            {
+                shadow.put(key, key);
+            }
         }
     }
 }
-} // namespace
 
-Adaptive::Adaptive(std::size_t capacity,
-                   std::size_t windowSize,
+Adaptive::Adaptive(std::size_t capacity, std::size_t windowSize,
                    std::size_t interval)
     : ICache(capacity),
       mainCache(createCache(Policy::FIFO, capacity)),
@@ -54,8 +53,7 @@ Adaptive::Adaptive(std::size_t capacity,
 {
 }
 
-std::optional<std::string> Adaptive::get(
-    const std::string &key)
+std::optional<std::string> Adaptive::get(const std::string &key)
 {
     std::optional<std::string> result = mainCache->get(key);
 
@@ -71,9 +69,8 @@ std::optional<std::string> Adaptive::get(
     return result;
 }
 
-std::optional<std::string> Adaptive::put(
-    const std::string &key,
-    const std::string &value)
+std::optional<std::string> Adaptive::put(const std::string &key,
+                                         const std::string &value)
 {
     return mainCache->put(key, value);
 }
