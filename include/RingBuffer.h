@@ -15,10 +15,7 @@ private:
 
 public:
     explicit RingBuffer(std::size_t capacity)
-        : data(capacity),
-          cap(capacity),
-          start(0),
-          count(0)
+        : data(capacity), cap(capacity), start(0), count(0)
     {
     }
 

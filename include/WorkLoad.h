@@ -31,11 +31,9 @@ const char *workloadName(WorkloadType t);
 
 std::optional<WorkloadType> parseWorkload(const std::string &name);
 
-std::vector<Request> generateWorkload(WorkloadType t,
-                                      std::size_t capacity,
+std::vector<Request> generateWorkload(WorkloadType t, std::size_t capacity,
                                       std::size_t length,
                                       unsigned seed);
 
-bool loadRequestsFile(const std::string &path,
-                      std::vector<Request> &out,
+bool loadRequestsFile(const std::string &path, std::vector<Request> &out,
                       std::string &error);
