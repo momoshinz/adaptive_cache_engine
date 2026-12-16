@@ -13,10 +13,7 @@ private:
     Node *tail;
     std::size_t count;
 
-    void insertBetween(
-        Node *node,
-        Node *previous,
-        Node *next);
+    void insertBetween(Node *node, Node *previous, Node *next);
 
 public:
     DoublyLinkedList();
@@ -26,20 +23,13 @@ public:
     DoublyLinkedList(const DoublyLinkedList &) = delete;
     DoublyLinkedList &operator=(const DoublyLinkedList &) = delete;
 
-    Node *pushFront(
-        const std::string &key,
-        const std::string &value);
-
-    Node *pushBack(
-        const std::string &key,
-        const std::string &value);
+    Node *pushFront(const std::string &key, const std::string &value);
+    Node *pushBack(const std::string &key, const std::string &value);
 
     void remove(Node *node);
-
     void moveToFront(Node *node);
 
     Node *front() const;
-
     Node *back() const;
 
     bool empty() const;
