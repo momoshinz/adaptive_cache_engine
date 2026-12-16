@@ -204,7 +204,7 @@ void testNoEvaluationBeforeWindowIsFull()
 
 void testTieKeepsCurrentPolicy()
 {
-      std::cout << "\n--- Adaptive Tie Tests ---\n";
+      std::cout << "\n===* Adaptive Tie Tests *===\n";
 
       Adaptive cache(3, 4, 2);
 
@@ -216,7 +216,7 @@ void testTieKeepsCurrentPolicy()
 
 void testFifoBetterKeepsFifo()
 {
-      std::cout << "\n--- Adaptive FIFO Better Tests ---\n";
+      std::cout << "\n===* Adaptive FIFO Better Tests *===\n";
 
       Adaptive cache(3, 6, 6);
 
@@ -228,7 +228,7 @@ void testFifoBetterKeepsFifo()
 
 void testSwitchBackToFifo()
 {
-      std::cout << "\n--- Adaptive Switch Back Tests ---\n";
+      std::cout << "\n===* Adaptive Switch Back Tests *===\n";
 
       Adaptive cache(2, 6, 6);
 
@@ -248,7 +248,7 @@ void testSwitchBackToFifo()
 
 void testSwitchKeepsContentsAndStats()
 {
-      std::cout << "\n--- Adaptive Switch Contents Tests ---\n";
+      std::cout << "\n===* Adaptive Switch Contents Tests *===\n";
 
       Adaptive cache(2, 6, 6);
 
@@ -280,7 +280,7 @@ void testSwitchKeepsContentsAndStats()
 
 void testPutAndRemoveAreNotRecorded()
 {
-      std::cout << "\n--- Adaptive Window Content Tests ---\n";
+      std::cout << "\n===* Adaptive Window Content Tests *===\n";
 
       Adaptive cache(2, 6, 6);
 
@@ -304,7 +304,7 @@ void testPutAndRemoveAreNotRecorded()
 
 void testShadowStatsAreSeparate()
 {
-      std::cout << "\n--- Adaptive Shadow Cache Tests ---\n";
+      std::cout << "\n===* Adaptive Shadow Cache Tests *===\n";
 
       Adaptive cache(2, 12, 4);
 
@@ -322,7 +322,7 @@ void testShadowStatsAreSeparate()
 
 void testShadowsResetBetweenEvaluations()
 {
-      std::cout << "\n--- Adaptive Shadow Reset Tests ---\n";
+      std::cout << "\n===* Adaptive Shadow Reset Tests *===\n";
 
       Adaptive cache(2, 6, 6);
 
