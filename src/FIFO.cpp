@@ -5,8 +5,7 @@ FIFO::FIFO(std::size_t capacity)
 {
 }
 
-std::optional<std::string> FIFO::get(
-    const std::string &key)
+std::optional<std::string> FIFO::get(const std::string &key)
 {
     Node *node = hashTable.find(key);
 
@@ -20,9 +19,8 @@ std::optional<std::string> FIFO::get(
     return node->getValue();
 }
 
-std::optional<std::string> FIFO::put(
-    const std::string &key,
-    const std::string &value)
+std::optional<std::string> FIFO::put(const std::string &key,
+                                     const std::string &value)
 {
     Node *existingNode = hashTable.find(key);
 
@@ -44,11 +42,8 @@ std::optional<std::string> FIFO::put(
         if (oldestNode != nullptr)
         {
             evictedValue = oldestNode->getValue();
-
             std::string oldestKey = oldestNode->getKey();
-
             hashTable.remove(oldestKey);
-
             cacheList.remove(oldestNode);
 
             ++statistics.evictions;
@@ -70,7 +65,6 @@ bool FIFO::remove(const std::string &key)
     }
 
     hashTable.remove(key);
-
     cacheList.remove(node);
 
     return true;

@@ -19,11 +19,8 @@ const size_t DEFAULT_LENGTH = 1000;
 
 string toUpper(string text)
 {
-    transform(text.begin(), text.end(), text.begin(),
-              [](unsigned char c)
-              {
-                  return static_cast<char>(toupper(c));
-              });
+    transform(text.begin(), text.end(), text.begin(), [](unsigned char c)
+              { return static_cast<char>(toupper(c)); });
 
     return text;
 }
@@ -50,8 +47,7 @@ bool parseSize(const string &text, size_t &result)
         size_t position = 0;
         unsigned long long value = stoull(text, &position);
 
-        if (position != text.size() ||
-            value > numeric_limits<size_t>::max())
+        if (position != text.size() || value > numeric_limits<size_t>::max())
         {
             return false;
         }
@@ -69,8 +65,7 @@ bool parseSeed(const string &text, unsigned &result)
 {
     size_t value;
 
-    if (!parseSize(text, value) ||
-        value > numeric_limits<unsigned>::max())
+    if (!parseSize(text, value) || value > numeric_limits<unsigned>::max())
     {
         return false;
     }
@@ -81,26 +76,26 @@ bool parseSeed(const string &text, unsigned &result)
 
 void printHelp()
 {
-    cout << "\n========== CACHE ENGINE ==========\n";
+    cout << "\n==========<** WELCOME TO CACHE ENGINE **>==========\n";
 
-    cout << "CREATE <capacity>\n";
-    cout << "PUT <key> <value>\n";
-    cout << "GET <key>\n";
-    cout << "REMOVE <key>\n";
+    cout << "~CREATE {capacity}\n";
+    cout << "~PUT {key} {value}\n";
+    cout << "~GET {key}\n";
+    cout << "~REMOVE {key}\n";
 
-    cout << "DISPLAY\n";
-    cout << "STATS\n";
-    cout << "MODE <FIFO|LRU|ADAPTIVE>\n";
-    cout << "CLEAR\n";
+    cout << "~DISPLAY\n";
+    cout << "~STATS\n";
+    cout << "~MODE {** FIFO || LRU || ADAPTIVE **}\n";
+    cout << "~CLEAR\n";
 
-    cout << "SEED <value>\n";
-    cout << "REPLAY <hot|scan|changing|random|last|filename> [length]\n";
-    cout << "COMPARE <hot|scan|changing|random|last|filename> [length]\n";
+    cout << "~SEED {value}\n";
+    cout << "~REPLAY {** hot | scan | changing | random | last | filename **} {length}\n";
+    cout << "~COMPARE {** hot | scan | changing | random | last | filename **} {length}\n";
 
-    cout << "HELP\n";
-    cout << "EXIT\n";
+    cout << "~HELP {?}\n";
+    cout << "~EXIT {->}\n";
 
-    cout << "==================================\n";
+    cout << "===================***===================\n";
 }
 
 unique_ptr<ICache> createCache(Policy policy, size_t capacity)
@@ -118,8 +113,7 @@ Policy effectivePolicy(const ICache &cache)
 {
     if (cache.policy() == Policy::ADAPTIVE)
     {
-        const Adaptive *adaptive =
-            dynamic_cast<const Adaptive *>(&cache);
+        const Adaptive *adaptive = dynamic_cast<const Adaptive *>(&cache);
 
         if (adaptive != nullptr)
             return adaptive->currentPolicy();
@@ -148,7 +142,6 @@ void changeMode(unique_ptr<ICache> &cache, Policy newPolicy)
     }
 
     next->setStats(cache->stats());
-
     cache = move(next);
 }
 
@@ -156,8 +149,8 @@ string modeLabel(const ICache &cache)
 {
     if (cache.policy() == Policy::ADAPTIVE)
     {
-        return string("ADAPTIVE (active: ") +
-               policyName(effectivePolicy(cache)) + ")";
+        return string("ADAPTIVE { active: ") +
+               policyName(effectivePolicy(cache)) + " }";
     }
 
     return policyName(cache.policy());
@@ -165,19 +158,19 @@ string modeLabel(const ICache &cache)
 
 void printStats(const Stats &s)
 {
-    cout << "Hits: " << s.hits << '\n';
-    cout << "Misses: " << s.misses << '\n';
-    cout << "Evictions: " << s.evictions << '\n';
-    cout << "Total Gets: " << s.gets() << '\n';
+    cout << "> Hits : " << s.hits << '\n';
+    cout << "> Misses : " << s.misses << '\n';
+    cout << "> Evictions : " << s.evictions << '\n';
+    cout << "> Total Gets : " << s.gets() << '\n';
 
     if (s.gets() == 0)
     {
-        cout << "Hit Rate: N/A\n";
+        cout << "> Hit Rate : N/A\n";
     }
     else
     {
         cout << fixed << setprecision(2);
-        cout << "Hit Rate: " << s.hitRate() << "%\n";
+        cout << "> Hit Rate : " << s.hitRate() << "%\n";
     }
 }
 
@@ -186,15 +179,14 @@ void printAdaptiveInfo(const ICache &cache)
     if (cache.policy() != Policy::ADAPTIVE)
         return;
 
-    const Adaptive *adaptive =
-        dynamic_cast<const Adaptive *>(&cache);
+    const Adaptive *adaptive = dynamic_cast<const Adaptive *>(&cache);
 
     if (adaptive != nullptr)
     {
-        cout << "Active Policy: "
+        cout << "** Active Policy =>> "
              << policyName(adaptive->currentPolicy()) << '\n';
 
-        cout << "Policy Switches: "
+        cout << "** Policy Switches =>> "
              << adaptive->switchCount() << '\n';
     }
 }
@@ -229,17 +221,15 @@ void executeRequests(ICache &cache, const std::vector<Request> &requests)
     }
 }
 
-void printComparisonResult(const string &name,
-                           const ICache &cache)
+void printComparisonResult(const string &name, const ICache &cache)
 {
-    cout << "\n---------- " << name << " ----------\n";
+    cout << "\n*********** " << name << " ***********\n";
 
     printStats(cache.stats());
     printAdaptiveInfo(cache);
 }
 
-void comparePolicies(size_t capacity,
-                     const vector<Request> &requests)
+void comparePolicies(size_t capacity, const vector<Request> &requests)
 {
     FIFO fifo(capacity);
     LRU lru(capacity);
@@ -249,48 +239,45 @@ void comparePolicies(size_t capacity,
     executeRequests(lru, requests);
     executeRequests(adaptive, requests);
 
-    cout << "\n========== COMPARISON RESULTS ==========\n";
+    cout << "\n=========={ ** COMPARISON RESULTS ** }==========\n";
 
     printComparisonResult("FIFO", fifo);
     printComparisonResult("LRU", lru);
     printComparisonResult("ADAPTIVE", adaptive);
 
-    cout << "\n========================================\n";
+    cout << "\n===================***===================\n";
 }
 
 void displayCache(const ICache &cache)
 {
     Entries items = evictionOrder(cache);
 
-    cout << "\n========== CACHE CONTENTS ==========\n";
-    cout << "Mode: " << modeLabel(cache) << '\n';
+    cout << "\n========== o CACHE CONTENTS o ==========\n";
+    cout << "~Mode: " << modeLabel(cache) << '\n';
 
     if (effectivePolicy(cache) == Policy::LRU)
-        cout << "Order: least recently used -> most recently used\n";
+        cout << "~Order : least recently used -> most recently used\n";
     else
-        cout << "Order: oldest -> newest\n";
+        cout << "~Order : oldest -> newest\n";
 
     if (items.empty())
     {
-        cout << "Cache is empty.\n";
+        cout << "[!]Cache is empty.\n";
     }
     else
     {
         for (const auto &item : items)
         {
-            cout << item.first << " : "
-                 << item.second << '\n';
+            cout << item.first << " : " << item.second << '\n';
         }
     }
 
-    cout << "Size: " << cache.size() << "/" << cache.capacity() << '\n';
-    cout << "====================================\n";
+    cout << "~Size : " << cache.size() << "/" << cache.capacity() << '\n';
+    cout << "===================***===================\n";
 }
 
-bool resolveRequests(const string &argument,
-                     size_t capacity,
-                     unsigned seed,
-                     vector<Request> &lastRequests,
+bool resolveRequests(const string &argument, size_t capacity,
+                     unsigned seed, vector<Request> &lastRequests,
                      vector<Request> &result)
 {
     stringstream parts(argument);
@@ -302,7 +289,7 @@ bool resolveRequests(const string &argument,
     {
         if (lastRequests.empty())
         {
-            cout << "There is no previous sequence to replay.\n";
+            cout << "[!]There is no previous sequence to replay.\n";
             return false;
         }
 
@@ -321,7 +308,7 @@ bool resolveRequests(const string &argument,
         {
             if (!parseSize(lengthText, length) || length == 0)
             {
-                cout << "Length must be a positive integer.\n";
+                cout << "Length must be a positive integer!\n";
                 return false;
             }
         }
@@ -333,9 +320,7 @@ bool resolveRequests(const string &argument,
 
     string path = argument;
 
-    if (path.size() >= 2 &&
-        path.front() == '"' &&
-        path.back() == '"')
+    if (path.size() >= 2 && path.front() == '"' && path.back() == '"')
     {
         path = path.substr(1, path.size() - 2);
     }
@@ -344,8 +329,8 @@ bool resolveRequests(const string &argument,
 
     if (!loadRequestsFile(path, result, error))
     {
-        cout << "'" << argument
-             << "' is not a workload (hot | scan | changing | random | last)"
+        cout << "[!]'" << argument
+             << "' is not a workload {** hot | scan | changing | random | last **}"
              << " and could not be loaded as a file: "
              << error << '\n';
         return false;
@@ -364,13 +349,11 @@ int main()
 
     string line;
 
-    cout << "Welcome to Adaptive Cache Engine!\n";
-
     printHelp();
 
     while (true)
     {
-        cout << "\nCache> ";
+        cout << "\nCache -> ";
 
         if (!getline(cin, line))
             break;
@@ -385,13 +368,13 @@ int main()
         if (command.empty())
             continue;
 
-        if (command == "EXIT")
+        if (command == "EXIT" || command == "->")
         {
-            cout << "Exiting Cache Engine...\n";
+            cout << "-> Exiting Cache Engine . . .\n";
             break;
         }
 
-        else if (command == "HELP")
+        else if (command == "HELP" || command == "?")
         {
             printHelp();
         }
@@ -402,21 +385,19 @@ int main()
             string extra;
             size_t capacity;
 
-            if (!(ss >> capacityText) ||
-                (ss >> extra) ||
-                !parseSize(capacityText, capacity) ||
-                capacity == 0)
+            if (!(ss >> capacityText) || (ss >> extra) ||
+                !parseSize(capacityText, capacity) || capacity == 0)
             {
-                cout << "Usage: CREATE <capacity>"
-                     << " (capacity must be a positive integer)\n";
+                cout << "~Usage : CREATE { capacity }"
+                     << " {[!]capacity must be a positive integer}\n";
                 continue;
             }
 
             cache = createCache(mode, capacity);
 
-            cout << "Cache created successfully!\n";
-            cout << "Capacity: " << capacity << '\n';
-            cout << "Mode: " << policyName(mode) << '\n';
+            cout << "[*]Cache created successfully!\n";
+            cout << "[-]Capacity : " << capacity << '\n';
+            cout << "[o]Mode : " << policyName(mode) << '\n';
         }
 
         else if (command == "MODE")
@@ -426,7 +407,7 @@ int main()
 
             if (!(ss >> modeText) || (ss >> extra))
             {
-                cout << "Usage: MODE <FIFO|LRU|ADAPTIVE>\n";
+                cout << "~Usage : MODE {FIFO | LRU | ADAPTIVE}\n";
                 continue;
             }
 
@@ -442,7 +423,7 @@ int main()
                 newMode = Policy::ADAPTIVE;
             else
             {
-                cout << "Usage: MODE <FIFO|LRU|ADAPTIVE>\n";
+                cout << "~Usage : MODE {FIFO | LRU | ADAPTIVE}\n";
                 continue;
             }
 
@@ -451,7 +432,7 @@ int main()
 
             mode = newMode;
 
-            cout << "Mode changed to " << policyName(newMode) << '\n';
+            cout << "-><- Mode changed to '" << policyName(newMode) << "''\n'";
         }
 
         else if (command == "SEED")
@@ -460,22 +441,21 @@ int main()
             string extra;
             unsigned value;
 
-            if (!(ss >> seedText) ||
-                (ss >> extra) ||
+            if (!(ss >> seedText) || (ss >> extra) ||
                 !parseSeed(seedText, value))
             {
-                cout << "Usage: SEED <non-negative integer>\n";
+                cout << "~Usage : SEED {non-negative integer}\n";
                 continue;
             }
 
             seed = value;
 
-            cout << "Seed set to " << seed << '\n';
+            cout << "~Seed set to " << seed << '\n';
         }
 
         else if (!cache)
         {
-            cout << "Please create a cache first using CREATE.\n";
+            cout << "[!]Please create a cache first using CREATE.\n";
         }
 
         else if (command == "PUT")
@@ -485,7 +465,7 @@ int main()
 
             if (!(ss >> key))
             {
-                cout << "Usage: PUT <key> <value>\n";
+                cout << "~Usage : PUT <key> <value>\n";
                 continue;
             }
 
@@ -494,18 +474,17 @@ int main()
 
             if (value.empty())
             {
-                cout << "Please provide a value.\n";
+                cout << "[!]Please provide a value.\n";
                 continue;
             }
 
             auto evicted = cache->put(key, value);
 
-            cout << "PUT successful.\n";
+            cout << "[+] PUT was successfully done.\n";
 
             if (evicted.has_value())
             {
-                cout << "Evicted value: "
-                     << *evicted << '\n';
+                cout << "~Evicted value : " << *evicted << '\n';
             }
         }
 
@@ -515,7 +494,7 @@ int main()
 
             if (!(ss >> key))
             {
-                cout << "Usage: GET <key>\n";
+                cout << "~Usage : GET {key}\n";
                 continue;
             }
 
@@ -523,11 +502,11 @@ int main()
 
             if (result.has_value())
             {
-                cout << "Cache Hit - Value: " << *result << '\n';
+                cout << "Cache Hit - Value : " << *result << '\n';
             }
             else
             {
-                cout << "Cache Miss - key not found!\n";
+                cout << "[!]Cache Miss - key not found\n";
             }
         }
 
@@ -537,17 +516,17 @@ int main()
 
             if (!(ss >> key))
             {
-                cout << "Usage: REMOVE <key>\n";
+                cout << "~Usage : REMOVE {key}\n";
                 continue;
             }
 
             if (cache->remove(key))
             {
-                cout << "Key removed successfully.\n";
+                cout << "[+] Key removed successfully.\n";
             }
             else
             {
-                cout << "Key not found! Cache unchanged.\n";
+                cout << "[!]Key not found! Cache unchanged.\n";
             }
         }
 
@@ -555,7 +534,7 @@ int main()
         {
             cache->clear();
 
-            cout << "Cache cleared successfully.\n";
+            cout << "[+] Cache cleared successfully.\n";
         }
 
         else if (command == "DISPLAY")
@@ -565,11 +544,11 @@ int main()
 
         else if (command == "STATS")
         {
-            cout << "\n========== CACHE STATS ==========\n";
+            cout << "\n=========={*** CACHE STATS ***}==========\n";
 
-            cout << "Mode: " << modeLabel(*cache) << '\n';
-            cout << "Capacity: " << cache->capacity() << '\n';
-            cout << "Current Entries: " << cache->size() << '\n';
+            cout << "> Mode : " << modeLabel(*cache) << '\n';
+            cout << "> Capacity : " << cache->capacity() << '\n';
+            cout << "> Current Entries : " << cache->size() << '\n';
 
             printStats(cache->stats());
 
@@ -580,12 +559,12 @@ int main()
 
                 if (adaptive != nullptr)
                 {
-                    cout << "Policy Switches: "
+                    cout << "-><- Policy Switches : "
                          << adaptive->switchCount() << '\n';
                 }
             }
 
-            cout << "=================================\n";
+            cout << "================***================*\n";
         }
 
         else if (command == "REPLAY")
@@ -596,7 +575,7 @@ int main()
 
             if (argument.empty())
             {
-                cout << "Usage: REPLAY <hot|scan|changing|random|last|filename> [length]\n";
+                cout << "~Usage : REPLAY {hot | scan | changing | random | last | filename} {length}\n";
                 continue;
             }
 
@@ -610,11 +589,11 @@ int main()
 
             executeRequests(*cache, requests);
 
-            cout << "\nReplay completed successfully!\n";
-            cout << "Executed Requests: "
+            cout << "\n[+] Replay completed successfully!\n";
+            cout << "> Executed Requests : "
                  << requests.size() << '\n';
 
-            cout << "\nUpdated Statistics:\n";
+            cout << "\n> Updated Statistics :\n";
             printStats(cache->stats());
             printAdaptiveInfo(*cache);
         }
@@ -627,7 +606,7 @@ int main()
 
             if (argument.empty())
             {
-                cout << "Usage: COMPARE <hot|scan|changing|random|last|filename> [length]\n";
+                cout << "~Usage : COMPARE {hot | scan | changing | random | last | filename} {length}\n";
                 continue;
             }
 
@@ -639,19 +618,19 @@ int main()
                 continue;
             }
 
-            cout << "\nStarting policy comparison...\n";
-            cout << "Requests: "
+            cout << "\n~Starting policy comparison . . .\n";
+            cout << "> Requests : "
                  << requests.size() << '\n';
-            cout << "Capacity: "
+            cout << "> Capacity : "
                  << cache->capacity() << '\n';
-            cout << "Seed: " << seed << '\n';
+            cout << "> Seed : " << seed << '\n';
 
             comparePolicies(cache->capacity(), requests);
         }
 
         else
         {
-            cout << "Unknown command. Type HELP to see commands.\n";
+            cout << "[!]Unknown command. Type HELP to see commands.\n";
         }
     }
 

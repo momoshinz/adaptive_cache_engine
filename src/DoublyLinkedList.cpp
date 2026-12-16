@@ -17,10 +17,7 @@ DoublyLinkedList::~DoublyLinkedList()
     delete tail;
 }
 
-void DoublyLinkedList::insertBetween(
-    Node *node,
-    Node *previous,
-    Node *next)
+void DoublyLinkedList::insertBetween(Node *node, Node *previous, Node *next)
 {
     node->prev = previous;
     node->next = next;
@@ -29,27 +26,21 @@ void DoublyLinkedList::insertBetween(
     next->prev = node;
 }
 
-Node *DoublyLinkedList::pushFront(
-    const std::string &key,
-    const std::string &value)
+Node *DoublyLinkedList::pushFront(const std::string &key,
+                                  const std::string &value)
 {
     Node *node = new Node(key, value);
-
     insertBetween(node, head, head->next);
-
     ++count;
 
     return node;
 }
 
-Node *DoublyLinkedList::pushBack(
-    const std::string &key,
-    const std::string &value)
+Node *DoublyLinkedList::pushBack(const std::string &key,
+                                 const std::string &value)
 {
     Node *node = new Node(key, value);
-
     insertBetween(node, tail->prev, tail);
-
     ++count;
 
     return node;
@@ -129,10 +120,7 @@ DoublyLinkedList::entries() const
 
     while (current != tail)
     {
-        result.emplace_back(
-            current->getKey(),
-            current->getValue());
-
+        result.emplace_back(current->getKey(), current->getValue());
         current = current->next;
     }
 
@@ -146,9 +134,7 @@ void DoublyLinkedList::clear()
     while (current != tail)
     {
         Node *nextNode = current->next;
-
         delete current;
-
         current = nextNode;
     }
 
