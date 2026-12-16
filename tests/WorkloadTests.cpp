@@ -24,8 +24,7 @@ void check(bool condition, const std::string &message)
     }
 }
 
-bool sameRequests(const std::vector<Request> &a,
-                  const std::vector<Request> &b)
+bool sameRequests(const std::vector<Request> &a, const std::vector<Request> &b)
 {
     if (a.size() != b.size())
         return false;
@@ -43,33 +42,26 @@ bool sameRequests(const std::vector<Request> &a,
 
 void testWorkloadGeneration()
 {
-    std::cout << "\n--- Workload Generation Tests ---\n";
+    std::cout << "\n===* Workload Generation Tests *===\n";
 
-    auto hot = generateWorkload(
-        WorkloadType::RepeatedHotSet, 3, 100, 42);
+    auto hot = generateWorkload(WorkloadType::RepeatedHotSet, 3, 100, 42);
 
-    auto scan = generateWorkload(
-        WorkloadType::SequentialScan, 3, 100, 42);
+    auto scan = generateWorkload(WorkloadType::SequentialScan, 3, 100, 42);
 
-    auto changing = generateWorkload(
-        WorkloadType::ChangingHotSet, 3, 100, 42);
+    auto changing = generateWorkload(WorkloadType::ChangingHotSet, 3, 100, 42);
 
-    auto random = generateWorkload(
-        WorkloadType::Random, 3, 100, 42);
+    auto random = generateWorkload(WorkloadType::Random, 3, 100, 42);
 
     check(!hot.empty(), "Hot set workload should not be empty");
     check(!scan.empty(), "Sequential scan should not be empty");
     check(!changing.empty(), "Changing hot set should not be empty");
     check(!random.empty(), "Random workload should not be empty");
 
-    check(scan.size() >= 100,
-          "Sequential scan should generate at least requested length");
+    check(scan.size() >= 100, "Sequential scan should generate at least requested length");
 
-    auto randomAgain = generateWorkload(
-        WorkloadType::Random, 3, 100, 42);
+    auto randomAgain = generateWorkload(WorkloadType::Random, 3, 100, 42);
 
-    check(sameRequests(random, randomAgain),
-          "Same seed should generate identical random workload");
+    check(sameRequests(random, randomAgain), "Same seed should generate identical random workload");
 }
 
 void testWorkloadParsing()

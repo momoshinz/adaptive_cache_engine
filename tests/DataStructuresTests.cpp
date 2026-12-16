@@ -1,5 +1,5 @@
 #include "DoublyLinkedList.h"
-#include "HashTable.h"
+#include "include/HashTable.h"
 #include "Node.h"
 #include "RingBuffer.h"
 
@@ -50,7 +50,7 @@ std::string joinValues(const std::vector<std::string> &values)
 
 void testHashTableBasics()
 {
-    std::cout << "\n--- HashTable Basic Tests ---\n";
+    std::cout << "\n===* HashTable Basic Tests *===\n";
 
     HashTable table;
 
@@ -82,7 +82,7 @@ void testHashTableBasics()
 
 void testHashTableCollisions()
 {
-    std::cout << "\n--- HashTable Collision Tests ---\n";
+    std::cout << "\n===* HashTable Collision Tests *===\n";
 
     HashTable table(1);
 
@@ -122,7 +122,7 @@ void testHashTableCollisions()
 
 void testHashTableClearAndZeroSize()
 {
-    std::cout << "\n--- HashTable CLEAR and Size Tests ---\n";
+    std::cout << "\n===* HashTable CLEAR and Size Tests *===\n";
 
     HashTable table;
 
@@ -152,7 +152,7 @@ void testHashTableClearAndZeroSize()
 
 void testHashTableManyKeys()
 {
-    std::cout << "\n--- HashTable Many Keys Tests ---\n";
+    std::cout << "\n===* HashTable Many Keys Tests *===\n";
 
     const int count = 1000;
 
@@ -203,7 +203,7 @@ void testHashTableManyKeys()
 
 void testListBasics()
 {
-    std::cout << "\n--- DoublyLinkedList Basic Tests ---\n";
+    std::cout << "\n===* DoublyLinkedList Basic Tests *===\n";
 
     DoublyLinkedList list;
 
@@ -231,7 +231,7 @@ void testListBasics()
 
 void testListMoveToFront()
 {
-    std::cout << "\n--- DoublyLinkedList moveToFront Tests ---\n";
+    std::cout << "\n===* DoublyLinkedList moveToFront Tests *===\n";
 
     DoublyLinkedList list;
 
@@ -256,7 +256,7 @@ void testListMoveToFront()
 
 void testListRemove()
 {
-    std::cout << "\n--- DoublyLinkedList remove Tests ---\n";
+    std::cout << "\n===* DoublyLinkedList remove Tests *===\n";
 
     DoublyLinkedList list;
 
@@ -290,7 +290,7 @@ void testListRemove()
 
 void testListClear()
 {
-    std::cout << "\n--- DoublyLinkedList clear Tests ---\n";
+    std::cout << "\n===* DoublyLinkedList clear Tests *===\n";
 
     DoublyLinkedList list;
 
@@ -308,7 +308,7 @@ void testListClear()
 
 void testRingBuffer()
 {
-    std::cout << "\n--- RingBuffer Tests ---\n";
+    std::cout << "\n===* RingBuffer Tests *===\n";
 
     RingBuffer<std::string> buffer(3);
 
