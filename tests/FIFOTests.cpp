@@ -27,17 +27,13 @@ void testInitialState()
 
     FIFO cache(3);
 
-    check(cache.size() == 0,
-          "New cache should be empty");
+    check(cache.size() == 0, "New cache should be empty");
 
-    check(cache.capacity() == 3,
-          "Cache capacity should be 3");
+    check(cache.capacity() == 3, "Cache capacity should be 3");
 
-    check(cache.policy() == Policy::FIFO,
-          "Policy should be FIFO");
+    check(cache.policy() == Policy::FIFO, "Policy should be FIFO");
 
-    check(cache.entries().empty(),
-          "New cache should have no entries");
+    check(cache.entries().empty(), "New cache should have no entries");
 }
 
 void testPutAndGet()
