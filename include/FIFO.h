@@ -19,7 +19,6 @@ public:
                                        const std::string &value) override;
 
         bool remove(const std::string &key) override;
-
         bool contains(const std::string &key) const override;
 
         Entries entries() const override;
