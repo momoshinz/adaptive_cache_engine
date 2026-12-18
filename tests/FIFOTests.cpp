@@ -11,12 +11,12 @@ void check(bool condition, const std::string &testName)
 {
     if (condition)
     {
-        std::cout << "[PASS] " << testName << '\n';
+        std::cout << "{PASS} " << testName << '\n';
         ++passedTests;
     }
     else
     {
-        std::cout << "[FAIL] " << testName << '\n';
+        std::cout << "{FAIL} " << testName << '\n';
         ++failedTests;
     }
 }

@@ -1,5 +1,5 @@
 #include "DoublyLinkedList.h"
-#include "include/HashTable.h"
+#include "HashTable.h"
 #include "Node.h"
 #include "RingBuffer.h"
 
@@ -14,12 +14,12 @@ void check(bool condition, const std::string &message)
 {
     if (condition)
     {
-        std::cout << "[PASS] " << message << '\n';
+        std::cout << "{PASS} " << message << '\n';
         ++passed;
     }
     else
     {
-        std::cout << "[FAIL] " << message << '\n';
+        std::cout << "{FAIL} " << message << '\n';
         ++failed;
     }
 }

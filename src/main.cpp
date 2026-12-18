@@ -76,7 +76,7 @@ bool parseSeed(const string &text, unsigned &result)
 
 void printHelp()
 {
-    cout << "\n==========<** WELCOME TO CACHE ENGINE **>==========\n";
+    cout << "\n==========<** CACHE ENGINE GUIDE **>==========\n";
 
     cout << "~CREATE {capacity}\n";
     cout << "~PUT {key} {value}\n";
@@ -348,6 +348,10 @@ int main()
     vector<Request> lastRequests;
 
     string line;
+
+    cout << "\n\n-------------------------------------";
+    cout << "\n** WELCOME TO OUR CACHE ENGINE!";
+    cout << "\n-------------------------------------";
 
     printHelp();
 
